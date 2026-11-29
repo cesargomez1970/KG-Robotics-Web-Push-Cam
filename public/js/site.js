@@ -286,3 +286,36 @@ var header=document.querySelector('header.site');
       setLang(a.getAttribute('data-lang'));
     });
   });
+
+  // Subtle idle attention on main content block titles (not nav)
+  (function(){
+    var IDLE_MS=10000;
+    var titles=document.querySelectorAll(
+      '.rapido-intro-features-head .sec-head-name, #onsite .sec-head > h2, .camera-feature-copy > h2'
+    );
+    if(!titles.length) return;
+    for(var i=0;i<titles.length;i++) titles[i].classList.add('idle-call');
+    var timer=null;
+    var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function sleep(){
+      if(reduced||document.hidden) return;
+      document.documentElement.classList.add('is-idle-call');
+    }
+    function wake(){
+      document.documentElement.classList.remove('is-idle-call');
+      bump();
+    }
+    function bump(){
+      if(timer) clearTimeout(timer);
+      timer=setTimeout(sleep,IDLE_MS);
+    }
+    var evs=['mousemove','scroll','touchstart','touchmove','keydown','wheel'];
+    for(var e=0;e<evs.length;e++) addEventListener(evs[e],wake,{passive:true});
+    document.addEventListener('visibilitychange',function(){
+      if(document.hidden){
+        if(timer){clearTimeout(timer);timer=null;}
+        document.documentElement.classList.remove('is-idle-call');
+      }else bump();
+    });
+    bump();
+  })();

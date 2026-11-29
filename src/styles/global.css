@@ -777,3 +777,47 @@
     .sl600-accessories-grid{grid-template-columns:1fr}
     .topbar{font-size:11.5px}
   }
+
+  /* Idle attention call on main content block titles (not nav) */
+  .idle-call{
+    position:relative;
+    width:fit-content;
+    max-width:100%;
+    transition:opacity .45s ease;
+  }
+  .idle-call::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-0.16em;
+    width:100%;
+    height:2px;
+    background:var(--accent);
+    border-radius:1px;
+    transform:scaleX(0);
+    transform-origin:left center;
+    opacity:0;
+    pointer-events:none;
+    transition:transform .55s ease,opacity .45s ease;
+  }
+  html.is-idle-call .idle-call{
+    animation:idle-call-soft 2.6s ease-in-out infinite;
+  }
+  html.is-idle-call .idle-call::after{
+    transform:scaleX(1);
+    opacity:.85;
+    animation:idle-call-line 2.6s ease-in-out infinite;
+  }
+  @keyframes idle-call-soft{
+    0%,100%{opacity:1}
+    50%{opacity:.82}
+  }
+  @keyframes idle-call-line{
+    0%,100%{opacity:.3;transform:scaleX(.28)}
+    50%{opacity:.95;transform:scaleX(1)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html.is-idle-call .idle-call,
+    html.is-idle-call .idle-call::after{animation:none}
+    html.is-idle-call .idle-call::after{transform:scaleX(1);opacity:.7}
+  }
