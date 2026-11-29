@@ -286,3 +286,16 @@ var header=document.querySelector('header.site');
       setLang(a.getAttribute('data-lang'));
     });
   });
+
+  // Title scale nudge: mouse enter/leave only (never click / mousedown / focus)
+  (function(){
+    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelectorAll('.title-call-block').forEach(function(block){
+      block.addEventListener('mouseenter', function(){
+        block.classList.add('is-title-call');
+      });
+      block.addEventListener('mouseleave', function(){
+        block.classList.remove('is-title-call');
+      });
+    });
+  })();
