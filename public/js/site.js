@@ -70,7 +70,7 @@ var header=document.querySelector('header.site');
     var holdMs=Number(root.getAttribute('data-hold-ms'));
     if(isNaN(holdMs)) holdMs=5000;
     var flickerMs=Number(root.getAttribute('data-flicker-ms'));
-    if(isNaN(flickerMs)) flickerMs=1500;
+    if(isNaN(flickerMs)) flickerMs=1000;
     var stepMs=Number(root.getAttribute('data-flicker-step-ms'));
     if(isNaN(stepMs)||stepMs<=0) stepMs=50;
     function showWire(){root.classList.add('is-wire');root.classList.remove('is-color','is-done');}
