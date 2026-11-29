@@ -64,6 +64,61 @@ var header=document.querySelector('header.site');
     else setTimeout(run,startMs);
   });
 
+  document.querySelectorAll('[data-features-morph]').forEach(function(root){
+    if(root.getAttribute('data-morph-bound')==='1') return;
+    root.setAttribute('data-morph-bound','1');
+    var holdMs=Number(root.getAttribute('data-hold-ms'));
+    if(isNaN(holdMs)) holdMs=3000;
+    var flickerMs=Number(root.getAttribute('data-flicker-ms'));
+    if(isNaN(flickerMs)) flickerMs=1500;
+    var stepMs=Number(root.getAttribute('data-flicker-step-ms'));
+    if(isNaN(stepMs)||stepMs<=0) stepMs=100;
+    function showWire(){root.classList.add('is-wire');root.classList.remove('is-color','is-done');}
+    function showColor(){root.classList.add('is-color','is-done');root.classList.remove('is-wire');}
+    function run(){
+      if(root.getAttribute('data-morph-ran')==='1') return;
+      root.setAttribute('data-morph-ran','1');
+      if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+        showColor();
+        return;
+      }
+      showWire();
+      setTimeout(function(){
+        var ticks=Math.max(1,Math.round(flickerMs/stepMs));
+        var showColorFrame=true;
+        var n=0;
+        var id=setInterval(function(){
+          if(showColorFrame){
+            root.classList.add('is-color');
+            root.classList.remove('is-wire');
+          }else{
+            root.classList.add('is-wire');
+            root.classList.remove('is-color');
+          }
+          showColorFrame=!showColorFrame;
+          n+=1;
+          if(n>=ticks){
+            clearInterval(id);
+            showColor();
+          }
+        },stepMs);
+      },holdMs);
+    }
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.isIntersecting){
+            run();
+            io.disconnect();
+          }
+        });
+      },{threshold:0.35});
+      io.observe(root);
+    }else{
+      run();
+    }
+  });
+
   document.querySelectorAll('.pd-carousel').forEach(function(root){
     var slides=root.querySelectorAll('.pd-carousel-slide');
     if(slides.length<2) return;

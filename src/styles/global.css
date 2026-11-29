@@ -252,8 +252,16 @@
   .rapido-by{font-family:var(--body);font-size:clamp(12px,1.05vw,15px);font-weight:500;letter-spacing:.04em;line-height:1.2;color:var(--muted);text-transform:none}
   .rapido-intro-system.pd-info .desc{margin-top:16px}
   .rapido-features-panel{margin:0 0 clamp(56px,8vw,80px);padding:clamp(28px,3.5vw,40px);border:1px solid var(--line);background:var(--paper-2)}
+  .rapido-features-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,0.95fr);gap:clamp(24px,3.5vw,48px);align-items:center}
+  .rapido-features-copy{min-width:0}
   .rapido-features-panel .rapido-intro-features-head{padding-left:16px;border-left:3px solid var(--accent);margin-bottom:1em}
   .rapido-features-panel .rapido-intro-features{padding-left:4px}
+  .rapido-features-morph{position:relative;width:100%;aspect-ratio:1;background:#fff;border:1px solid var(--line);overflow:hidden;line-height:0}
+  .rapido-features-morph-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;opacity:0;pointer-events:none}
+  .rapido-features-morph.is-wire .rapido-features-morph-img.is-wire,
+  .rapido-features-morph.is-color .rapido-features-morph-img.is-color{opacity:1}
+  .rapido-features-morph.is-done .rapido-features-morph-img.is-color{opacity:1}
+  .rapido-features-morph.is-done .rapido-features-morph-img.is-wire{opacity:0}
   .rapido-preview-block{margin:0 0 clamp(40px,5vw,56px);padding:clamp(28px,3.5vw,44px);border:1px solid var(--line);background:linear-gradient(180deg,var(--paper-2) 0%,var(--paper) 42%)}
   .rapido-preview-head{margin:0 0 0.45em;padding-left:16px;border-left:3px solid var(--accent)}
   .rapido-preview-head .sec-head-name{white-space:normal}
@@ -702,6 +710,8 @@
     .system-component-card-body{padding:14px 18px 18px}
     .section-links{grid-template-columns:1fr 1fr}
     .rapido-preview-block,.rapido-features-panel{padding:22px 18px}
+    .rapido-features-layout{grid-template-columns:1fr;gap:22px}
+    .rapido-features-morph{max-width:420px;margin:0 auto}
     .rapido-preview-reels,.rapido-preview-heads{padding:10px}
     .rapido-preview-heads{max-width:none}
     .rapido-preview-reels{gap:2px}
