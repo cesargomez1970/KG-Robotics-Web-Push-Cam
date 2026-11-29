@@ -250,8 +250,9 @@
   .rapido-intro-system.pd-info .desc{margin-top:16px}
   .rapido-features-panel{margin:0 0 clamp(56px,8vw,80px)}
   .rapido-preview-block{margin:0 0 clamp(48px,7vw,72px)}
-  .rapido-preview-head{margin:0 0 0.85em}
+  .rapido-preview-head{margin:0 0 0.55em}
   .rapido-preview-head .sec-head-name{white-space:normal}
+  .rapido-preview-lead{margin:0 0 1.15em;max-width:52rem;font-family:var(--body);font-size:clamp(16px,1.15vw,18px);font-weight:400;line-height:1.65;color:#3a3d44}
   .rapido-preview-reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.8vw,28px);width:100%;margin:0 0 clamp(40px,6vw,64px);align-items:end}
   .rapido-preview-reels img{display:block;width:100%;height:auto;object-fit:contain;object-position:center bottom}
   .rapido-preview-heads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px);width:100%;max-width:920px;margin:0 auto}
