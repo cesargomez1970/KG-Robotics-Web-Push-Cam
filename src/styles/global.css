@@ -242,9 +242,10 @@
   }
   .sec-head p{color:var(--muted);font-size:17px;margin-top:18px}
   .sec-head.sec-head--intro{max-width:920px;margin-bottom:48px;padding-left:28px;border-left:3px solid var(--accent)}
-  .rapido-intro{display:grid;grid-template-columns:minmax(0,600px) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start;margin-bottom:clamp(56px,8vw,80px)}
-  .rapido-intro-video{align-self:start;line-height:0}
-  .rapido-intro-system{align-self:start;min-width:0}
+  .rapido-intro{display:grid;grid-template-columns:minmax(0,600px) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:stretch;margin-bottom:clamp(56px,8vw,80px)}
+  .rapido-intro-video{line-height:0}
+  .rapido-intro-system{min-width:0;height:100%;display:flex;flex-direction:column;box-sizing:border-box}
+  .rapido-intro-system .sales-ctas--actions{margin-top:auto}
   .rapido-intro-system.pd-info{padding:0}
   .rapido-intro-system.pd-info h2{margin-top:0}
   .rapido-intro-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35em .55em}
