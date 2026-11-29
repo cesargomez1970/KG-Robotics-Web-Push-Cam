@@ -247,6 +247,8 @@
   .rapido-intro-system{align-self:start;min-width:0}
   .rapido-intro-system.pd-info{padding:0}
   .rapido-intro-system.pd-info h2{margin-top:0}
+  .rapido-intro-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35em .55em}
+  .rapido-by{font-family:var(--body);font-size:clamp(12px,1.05vw,15px);font-weight:500;letter-spacing:.04em;line-height:1.2;color:var(--muted);text-transform:none}
   .rapido-intro-system.pd-info .desc{margin-top:16px}
   .rapido-features-panel{margin:0 0 clamp(56px,8vw,80px);padding:clamp(28px,3.5vw,40px);border:1px solid var(--line);background:var(--paper-2)}
   .rapido-features-panel .rapido-intro-features-head{padding-left:16px;border-left:3px solid var(--accent);margin-bottom:1em}
