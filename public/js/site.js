@@ -72,7 +72,7 @@ var header=document.querySelector('header.site');
     var flickerMs=Number(root.getAttribute('data-flicker-ms'));
     if(isNaN(flickerMs)) flickerMs=1500;
     var stepMs=Number(root.getAttribute('data-flicker-step-ms'));
-    if(isNaN(stepMs)||stepMs<=0) stepMs=500;
+    if(isNaN(stepMs)||stepMs<=0) stepMs=50;
     function showWire(){root.classList.add('is-wire');root.classList.remove('is-color','is-done');}
     function showColor(){root.classList.add('is-color','is-done');root.classList.remove('is-wire');}
     function run(){
