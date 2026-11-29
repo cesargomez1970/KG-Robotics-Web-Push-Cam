@@ -254,7 +254,7 @@
   .rapido-features-panel{margin:0 0 clamp(56px,8vw,80px);padding:clamp(28px,3.5vw,40px);border:1px solid var(--line);background:var(--paper-2)}
   .rapido-features-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,0.95fr);gap:clamp(24px,3.5vw,48px);align-items:center}
   .rapido-features-copy{min-width:0}
-  .rapido-features-panel .rapido-intro-features-head{padding-left:16px;border-left:3px solid var(--accent);margin-bottom:1em}
+  .rapido-features-panel .rapido-intro-features-head{margin-bottom:1em}
   .rapido-features-panel .rapido-intro-features{padding-left:4px}
   .rapido-features-morph{position:relative;width:100%;aspect-ratio:1;background:#fff;border:1px solid var(--line);overflow:hidden;line-height:0}
   .rapido-features-morph-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;opacity:0;pointer-events:none}
@@ -263,9 +263,9 @@
   .rapido-features-morph.is-done .rapido-features-morph-img.is-color{opacity:1}
   .rapido-features-morph.is-done .rapido-features-morph-img.is-wire{opacity:0}
   .rapido-preview-block{margin:0 0 clamp(40px,5vw,56px);padding:clamp(28px,3.5vw,44px);border:1px solid var(--line);background:linear-gradient(180deg,var(--paper-2) 0%,var(--paper) 42%)}
-  .rapido-preview-head{margin:0 0 0.45em;padding-left:16px;border-left:3px solid var(--accent)}
+  .rapido-preview-head{margin:0 0 0.45em}
   .rapido-preview-head .sec-head-name{white-space:normal}
-  .rapido-preview-lead{margin:0 0 1.25em;padding-left:19px;max-width:48rem;font-family:var(--body);font-size:clamp(15.5px,1.1vw,17px);font-weight:400;line-height:1.6;color:var(--muted)}
+  .rapido-preview-lead{margin:0 0 1.25em;max-width:48rem;font-family:var(--body);font-size:clamp(15.5px,1.1vw,17px);font-weight:400;line-height:1.6;color:var(--muted)}
   .rapido-preview-reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(2px,0.6vw,8px);width:100%;margin:0 0 clamp(36px,5vw,52px);padding:clamp(16px,2vw,24px);align-items:end;border:1px solid var(--line);background:#fff}
   .rapido-preview-reel{margin:0;display:flex;flex-direction:column;align-items:stretch;gap:14px;min-width:0}
   .rapido-preview-reels img{display:block;width:100%;height:auto;object-fit:contain;object-position:center center}
@@ -288,7 +288,7 @@
   .rapido-preview-reels + .rapido-preview-head{padding-top:clamp(8px,1.2vw,14px);border-top:none}
   .rapido-range-section-head,
   .rapido-configurations-head,
-  .rapido-components-section-head{padding-left:16px;border-left:3px solid var(--accent)}
+  .rapido-components-section-head{padding-left:0;border-left:none}
   #system .rapido-intro-system.pd-info{padding:clamp(20px,2.5vw,28px);border:1px solid var(--line);background:var(--paper-2)}
   #system .rapido-intro-system.pd-info .desc{color:#3a3d44}
   #rapido-range{padding:clamp(18px,2.2vw,28px);border:1px solid var(--line);background:#fff;scroll-margin-top:104px}
@@ -778,46 +778,21 @@
     .topbar{font-size:11.5px}
   }
 
-  /* Idle attention call on main content block titles (not nav) */
+  /* Idle attention: brief scale nudge on block titles (not nav) */
   .idle-call{
-    position:relative;
     width:fit-content;
     max-width:100%;
-    transition:opacity .45s ease;
-  }
-  .idle-call::after{
-    content:"";
-    position:absolute;
-    left:0;
-    bottom:-0.16em;
-    width:100%;
-    height:2px;
-    background:var(--accent);
-    border-radius:1px;
-    transform:scaleX(0);
+    transform:scale(1);
     transform-origin:left center;
-    opacity:0;
-    pointer-events:none;
-    transition:transform .55s ease,opacity .45s ease;
+    transition:transform .45s ease;
   }
   html.is-idle-call .idle-call{
-    animation:idle-call-soft 2.6s ease-in-out infinite;
+    animation:idle-call-nudge 2.4s ease-in-out infinite;
   }
-  html.is-idle-call .idle-call::after{
-    transform:scaleX(1);
-    opacity:.85;
-    animation:idle-call-line 2.6s ease-in-out infinite;
-  }
-  @keyframes idle-call-soft{
-    0%,100%{opacity:1}
-    50%{opacity:.82}
-  }
-  @keyframes idle-call-line{
-    0%,100%{opacity:.3;transform:scaleX(.28)}
-    50%{opacity:.95;transform:scaleX(1)}
+  @keyframes idle-call-nudge{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.035)}
   }
   @media (prefers-reduced-motion:reduce){
-    html.is-idle-call .idle-call,
-    html.is-idle-call .idle-call::after{animation:none}
-    html.is-idle-call .idle-call::after{transform:scaleX(1);opacity:.7}
+    html.is-idle-call .idle-call{animation:none}
   }
