@@ -68,7 +68,7 @@ var header=document.querySelector('header.site');
     if(root.getAttribute('data-morph-bound')==='1') return;
     root.setAttribute('data-morph-bound','1');
     var holdMs=Number(root.getAttribute('data-hold-ms'));
-    if(isNaN(holdMs)) holdMs=3000;
+    if(isNaN(holdMs)) holdMs=5000;
     var flickerMs=Number(root.getAttribute('data-flicker-ms'));
     if(isNaN(flickerMs)) flickerMs=1500;
     var stepMs=Number(root.getAttribute('data-flicker-step-ms'));
