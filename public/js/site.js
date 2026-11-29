@@ -73,21 +73,40 @@ var header=document.querySelector('header.site');
     if(isNaN(flickerMs)) flickerMs=1000;
     var stepMs=Number(root.getAttribute('data-flicker-step-ms'));
     if(isNaN(stepMs)||stepMs<=0) stepMs=50;
+    var replayMs=Number(root.getAttribute('data-replay-ms'));
+    if(isNaN(replayMs)||replayMs<=0) replayMs=15000;
+    var inView=false;
+    var holdTimer=null;
+    var flickerTimer=null;
+    var replayTimer=null;
+    function clearMorphTimers(){
+      if(holdTimer){clearTimeout(holdTimer);holdTimer=null;}
+      if(flickerTimer){clearInterval(flickerTimer);flickerTimer=null;}
+      if(replayTimer){clearTimeout(replayTimer);replayTimer=null;}
+    }
     function showWire(){root.classList.add('is-wire');root.classList.remove('is-color','is-done');}
     function showColor(){root.classList.add('is-color','is-done');root.classList.remove('is-wire');}
-    function run(){
-      if(root.getAttribute('data-morph-ran')==='1') return;
-      root.setAttribute('data-morph-ran','1');
+    function scheduleReplay(){
+      if(replayTimer){clearTimeout(replayTimer);replayTimer=null;}
+      if(!inView) return;
+      if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      replayTimer=setTimeout(function(){
+        if(!inView) return;
+        run(true);
+      },replayMs);
+    }
+    function run(isReplay){
+      clearMorphTimers();
       if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){
         showColor();
         return;
       }
       showWire();
-      setTimeout(function(){
+      holdTimer=setTimeout(function(){
         var ticks=Math.max(1,Math.round(flickerMs/stepMs));
         var showColorFrame=true;
         var n=0;
-        var id=setInterval(function(){
+        flickerTimer=setInterval(function(){
           if(showColorFrame){
             root.classList.add('is-color');
             root.classList.remove('is-wire');
@@ -98,24 +117,32 @@ var header=document.querySelector('header.site');
           showColorFrame=!showColorFrame;
           n+=1;
           if(n>=ticks){
-            clearInterval(id);
+            clearInterval(flickerTimer);
+            flickerTimer=null;
             showColor();
           }
         },stepMs);
       },holdMs);
+      scheduleReplay();
     }
     if('IntersectionObserver' in window){
       var io=new IntersectionObserver(function(entries){
         entries.forEach(function(entry){
           if(entry.isIntersecting){
-            run();
-            io.disconnect();
+            if(!inView){
+              inView=true;
+              run(false);
+            }
+          }else{
+            inView=false;
+            clearMorphTimers();
           }
         });
       },{threshold:0.35});
       io.observe(root);
     }else{
-      run();
+      inView=true;
+      run(false);
     }
   });
 
