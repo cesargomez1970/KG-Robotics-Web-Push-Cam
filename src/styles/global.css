@@ -248,23 +248,35 @@
   .rapido-intro-system.pd-info{padding:0}
   .rapido-intro-system.pd-info h2{margin-top:0}
   .rapido-intro-system.pd-info .desc{margin-top:16px}
-  .rapido-features-panel{margin:0 0 clamp(56px,8vw,80px)}
-  .rapido-preview-block{margin:0 0 clamp(48px,7vw,72px)}
-  .rapido-preview-head{margin:0 0 0.55em}
+  .rapido-features-panel{margin:0 0 clamp(56px,8vw,80px);padding:clamp(28px,3.5vw,40px);border:1px solid var(--line);background:var(--paper-2)}
+  .rapido-features-panel .rapido-intro-features-head{padding-left:16px;border-left:3px solid var(--accent);margin-bottom:1em}
+  .rapido-features-panel .rapido-intro-features{padding-left:4px}
+  .rapido-preview-block{margin:0 0 clamp(40px,5vw,56px);padding:clamp(28px,3.5vw,44px);border:1px solid var(--line);background:linear-gradient(180deg,var(--paper-2) 0%,var(--paper) 42%)}
+  .rapido-preview-head{margin:0 0 0.45em;padding-left:16px;border-left:3px solid var(--accent)}
   .rapido-preview-head .sec-head-name{white-space:normal}
-  .rapido-preview-lead{margin:0 0 1.15em;max-width:52rem;font-family:var(--body);font-size:clamp(16px,1.15vw,18px);font-weight:400;line-height:1.65;color:#3a3d44}
-  .rapido-preview-reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.8vw,28px);width:100%;margin:0 0 clamp(40px,6vw,64px);align-items:end}
-  .rapido-preview-reels img{display:block;width:100%;height:auto;object-fit:contain;object-position:center bottom}
-  .rapido-preview-heads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px);width:100%;max-width:920px;margin:0 auto}
-  .rapido-preview-heads figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px}
+  .rapido-preview-lead{margin:0 0 1.25em;padding-left:19px;max-width:48rem;font-family:var(--body);font-size:clamp(15.5px,1.1vw,17px);font-weight:400;line-height:1.6;color:var(--muted)}
+  .rapido-preview-reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(2px,0.6vw,8px);width:100%;margin:0 0 clamp(36px,5vw,52px);padding:clamp(16px,2vw,24px);align-items:center;border:1px solid var(--line);background:#fff}
+  .rapido-preview-reels img{display:block;width:100%;height:auto;object-fit:contain;object-position:center center}
+  .rapido-preview-heads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px);width:100%;max-width:920px;margin:0 auto;padding:clamp(16px,2vw,28px);border:1px solid var(--line);background:#fff}
+  .rapido-preview-heads figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:4px}
   .rapido-preview-heads img{display:block;width:100%;max-width:420px;height:auto;object-fit:contain}
-  .rapido-preview-heads figcaption{font-family:var(--body);font-size:15px;font-weight:600;line-height:1.35;color:#15161a;text-align:center}
+  .rapido-preview-heads figcaption{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;line-height:1.35;color:var(--muted);text-align:center}
+  /* soft divider between reels band and heads band inside preview */
+  .rapido-preview-block .rapido-preview-head + .rapido-preview-lead + .rapido-preview-heads,
+  .rapido-preview-reels + .rapido-preview-head{margin-top:0}
+  .rapido-preview-reels + .rapido-preview-head{padding-top:clamp(8px,1.2vw,14px);border-top:none}
+  .rapido-range-section-head,
+  .rapido-configurations-head,
+  .rapido-components-section-head{padding-left:16px;border-left:3px solid var(--accent)}
+  #system .rapido-intro-system.pd-info{padding:clamp(20px,2.5vw,28px);border:1px solid var(--line);background:var(--paper-2)}
+  #system .rapido-intro-system.pd-info .desc{color:#3a3d44}
+  #rapido-range{padding:clamp(18px,2.2vw,28px);border:1px solid var(--line);background:#fff;scroll-margin-top:104px}
   .pd-grid--gallery-only{grid-template-columns:1fr;max-width:720px}
   .rapido-intro-video video{display:block;width:100%;height:auto;background:transparent;border:1px solid #15161a;box-shadow:none;outline:none;pointer-events:none;vertical-align:top}
   .rapido-intro-video video::-webkit-media-controls{display:none!important}
   .rapido-intro-features-head{margin:0 0 0.65em}
   .rapido-intro-features-head .sec-head-name{display:block;margin-bottom:0;font-size:clamp(19px,1.96vw,28px);line-height:1.12;letter-spacing:-.015em;white-space:nowrap}
-  .rapido-range-section-head{margin:0 0 4px}
+  .rapido-range-section-head{margin:0 0 12px}
   .rapido-components-section-head{margin:clamp(48px,7vw,72px) 0 12px}
   .system-components-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;width:100%;max-width:none;margin:0 0 36px}
   .system-component-card{display:flex;flex-direction:row;align-items:stretch;min-height:100%;border:1px solid var(--line);background:#fff;box-shadow:0 10px 28px -24px rgba(21,22,26,.35)}
@@ -293,10 +305,9 @@
   .rapido-range-value{text-align:center;color:#15161a;font-weight:600}
   .rapido-range-label--sub,.rapido-range-value--sub{font-weight:400}
   .rapido-range-label--sub{padding-left:14px}
-  #rapido-range{scroll-margin-top:104px}
   #configurations{scroll-margin-top:104px}
   .rapido-configurations-head{margin:clamp(48px,7vw,72px) 0 12px}
-  .configurations-lead{margin:0 0 clamp(28px,4vw,40px);max-width:72ch;color:#3a3d44;font-size:16.5px;line-height:1.65}
+  .configurations-lead{margin:0 0 clamp(28px,4vw,40px);padding-left:19px;max-width:72ch;color:var(--muted);font-size:16.5px;line-height:1.65}
   .config-diagram{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;justify-items:center;padding:clamp(20px,3vw,32px);border:1px solid var(--line);background:#fff;margin-bottom:clamp(24px,3vw,36px)}
   .config-diagram__svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
   .config-diagram__paths path{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:square;stroke-linejoin:miter;vector-effect:non-scaling-stroke;opacity:.75}
@@ -679,7 +690,11 @@
     .system-component-card-visual{flex:none;max-width:none;width:100%;padding:16px 16px 0}
     .system-component-card-body{padding:14px 18px 18px}
     .section-links{grid-template-columns:1fr 1fr}
+    .rapido-preview-block,.rapido-features-panel{padding:22px 18px}
+    .rapido-preview-reels,.rapido-preview-heads{padding:10px}
     .rapido-preview-heads{max-width:none}
+    .rapido-preview-reels{gap:2px}
+    #rapido-range{padding:14px 12px}
     .rapido-range{grid-template-columns:minmax(96px,120px) repeat(3,minmax(0,1fr));column-gap:8px}
     .rapido-range-shot{height:150px;margin-bottom:12px}
     .rapido-range-shot--60{height:162px}
