@@ -283,9 +283,8 @@
   .rapido-preview-heads img{display:block;width:100%;max-width:420px;height:auto;object-fit:contain}
   .rapido-preview-heads figcaption{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;line-height:1.35;color:var(--muted);text-align:center}
   /* soft divider between reels band and heads band inside preview */
-  .rapido-preview-block .rapido-preview-head + .rapido-preview-lead + .rapido-preview-heads,
-  .rapido-preview-reels + .rapido-preview-head{margin-top:0}
-  .rapido-preview-reels + .rapido-preview-head{padding-top:clamp(8px,1.2vw,14px);border-top:none}
+  .rapido-preview-block .rapido-preview-head + .rapido-preview-lead + .rapido-preview-heads{margin-top:0}
+  .rapido-preview-block .title-call-block + .title-call-block{margin-top:0;padding-top:clamp(8px,1.2vw,14px)}
   .rapido-range-section-head,
   .rapido-configurations-head,
   .rapido-components-section-head{padding-left:0;border-left:none}
@@ -778,21 +777,27 @@
     .topbar{font-size:11.5px}
   }
 
-  /* Idle attention: brief scale nudge on block titles (not nav) */
-  .idle-call{
+  /* Hover attention: scale nudge on that block’s title only (not nav) */
+  .title-call-block .sec-head-name,
+  .title-call-block .sec-head > h2,
+  .title-call-block .camera-feature-copy > h2{
     width:fit-content;
     max-width:100%;
     transform:scale(1);
     transform-origin:left center;
     transition:transform .45s ease;
   }
-  html.is-idle-call .idle-call{
-    animation:idle-call-nudge 2.4s ease-in-out infinite;
+  .title-call-block:hover .sec-head-name,
+  .title-call-block:hover .sec-head > h2,
+  .title-call-block:hover .camera-feature-copy > h2{
+    animation:title-call-nudge 2.4s ease-in-out infinite;
   }
-  @keyframes idle-call-nudge{
+  @keyframes title-call-nudge{
     0%,100%{transform:scale(1)}
     50%{transform:scale(1.035)}
   }
   @media (prefers-reduced-motion:reduce){
-    html.is-idle-call .idle-call{animation:none}
+    .title-call-block:hover .sec-head-name,
+    .title-call-block:hover .sec-head > h2,
+    .title-call-block:hover .camera-feature-copy > h2{animation:none}
   }

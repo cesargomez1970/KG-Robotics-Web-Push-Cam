@@ -287,6 +287,7 @@ const configurationHeads = [
         </div>
       </div>
       <div class="rapido-preview-block" id="rapido-preview">
+        <div class="title-call-block">
         <p class="rapido-intro-features-head rapido-preview-head">
           <span class="sec-head-name">30 m, 60 m and 90 m <span class="o">REELS</span></span>
         </p>
@@ -338,6 +339,8 @@ const configurationHeads = [
             </figcaption>
           </figure>
         </div>
+        </div>
+        <div class="title-call-block">
         <p class="rapido-intro-features-head rapido-preview-head">
           <span class="sec-head-name">AXIAL SELF LEVELLING AND <span class="o">PAN ROTATE</span> HEAD</span>
         </p>
@@ -354,8 +357,9 @@ const configurationHeads = [
             <figcaption>Pan rotate head</figcaption>
           </figure>
         </div>
+        </div>
       </div>
-      <div class="rapido-features-panel" id="system-features" data-feature-reveal="0" data-feature-step="500">
+      <div class="rapido-features-panel title-call-block" id="system-features" data-feature-reveal="0" data-feature-step="500">
         <div class="rapido-features-layout">
           <div class="rapido-features-copy">
             <p class="rapido-intro-features-head"><span class="sec-head-name">RAPIDO <span class="o">SYSTEM</span> FEATURES</span></p>
@@ -396,6 +400,7 @@ const configurationHeads = [
           </div>
         </div>
       </div>
+      <div class="title-call-block">
       <p class="rapido-intro-features-head rapido-range-section-head" id="characteristics"><span class="sec-head-name">TECHNICAL SPECIFICATIONS</span></p>
       <div class="rapido-range" id="rapido-range">
         <div class="rapido-range-gap"></div>
@@ -417,6 +422,8 @@ const configurationHeads = [
           ))
         }
       </div>
+      </div>
+      <div class="title-call-block">
       <p class="rapido-intro-features-head rapido-configurations-head" id="configurations"><span class="sec-head-name">SYSTEM <span class="o">CONFIGURATIONS</span></span></p>
       <p class="configurations-lead">
         Each Rapido system is one control unit, one wheeled reel length and one interchangeable camera head. You might configure the system with more than one reel and swap both control unit and camera from one reel to another. Choose amongst the range of centering devices and accessories to complete your system configuration.
@@ -456,7 +463,9 @@ const configurationHeads = [
           }
         </div>
       </div>
+      </div>
       <div id="platform" class="rapido-page-anchor" aria-hidden="true"></div>
+      <div class="title-call-block">
       <p class="rapido-intro-features-head rapido-components-section-head" id="components"><span class="sec-head-name">SYSTEM <span class="o">COMPONENTS</span></span></p>
       <div class="system-components-grid">
         {
@@ -476,6 +485,7 @@ const configurationHeads = [
             </article>
           ))
         }
+      </div>
       </div>
     </div>
   </section>
@@ -549,7 +559,7 @@ const configurationHeads = [
             </figure>
           );
           return (
-            <div class:list={['camera-feature', { 'camera-feature--bend': section.flip }]} id={section.id}>
+            <div class:list={['camera-feature', 'title-call-block', { 'camera-feature--bend': section.flip }]} id={section.id}>
               {section.flip ? (
                 <>
                   {copy}
@@ -568,7 +578,7 @@ const configurationHeads = [
     </div>
   </section>
 
-  <section class="block" id="onsite">
+  <section class="block title-call-block" id="onsite">
     <div class="wrap">
       <div class="sec-head">
         <span class="eyebrow muted">On site</span>
