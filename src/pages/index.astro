@@ -297,19 +297,15 @@ const configurationHeads = [
           <figure class="rapido-preview-reel">
             <img src="/images/rapido-tech-reel-30.jpg" alt="Rapido 30 wheeled reel cart" width="1800" height="1800" loading="lazy" />
             <figcaption class="rapido-rod-schema" aria-label="30 m push rod length">
-              <!-- Croquis IMG_9455: 90° elbow, short exit = 30 m -->
-              <svg class="rapido-rod-schema-svg" viewBox="0 0 168 118" role="img" aria-hidden="true">
-                <g class="rapido-rod-pipe">
-                  <ellipse cx="40" cy="20" rx="16" ry="7" />
-                  <path d="M24 20 V62 C24 84 38 98 60 98 H100" />
-                  <path d="M56 20 V58 C56 74 66 84 80 84 H100" />
-                  <ellipse cx="100" cy="91" rx="7" ry="16" />
-                </g>
-                <g class="rapido-rod-cable">
-                  <path d="M37 20 V58 C37 74 48 86 66 86 H112" />
-                  <path d="M43 20 V57 C43 72 52 82 68 82 H112" />
-                  <path class="rapido-rod-head" d="M112 80 L126 84 L112 88 Z" />
-                </g>
+              <!-- True constant-diameter 90° elbow; exit length = 30 m -->
+              <svg class="rapido-rod-schema-svg" viewBox="0 0 176 128" role="img" aria-hidden="true">
+                <path class="rapido-rod-pipe-body" d="M 58 18 V 50 A 36 36 0 0 0 94 86 H 118" />
+                <path class="rapido-rod-pipe-bore" d="M 58 18 V 50 A 36 36 0 0 0 94 86 H 118" />
+                <ellipse class="rapido-rod-pipe-open" cx="58" cy="18" rx="13" ry="5.5" />
+                <ellipse class="rapido-rod-pipe-open" cx="118" cy="86" rx="5.5" ry="13" />
+                <path class="rapido-rod-cable" d="M 58 10 V 50 A 36 36 0 0 0 94 86 H 132" />
+                <path class="rapido-rod-cable" d="M 58 14 V 50 A 36 36 0 0 0 94 86 H 132" />
+                <path class="rapido-rod-head" d="M132 82.2 L148 86 L132 89.8 Z" />
               </svg>
               <span class="rapido-rod-schema-meta"><span class="rapido-rod-schema-m">30</span>&nbsp;m push rod</span>
             </figcaption>
@@ -317,18 +313,14 @@ const configurationHeads = [
           <figure class="rapido-preview-reel">
             <img src="/images/rapido-tech-reel-60.jpg" alt="Rapido 60 wheeled reel cart" width="1800" height="1800" loading="lazy" />
             <figcaption class="rapido-rod-schema" aria-label="60 m push rod length">
-              <svg class="rapido-rod-schema-svg" viewBox="0 0 168 118" role="img" aria-hidden="true">
-                <g class="rapido-rod-pipe">
-                  <ellipse cx="40" cy="20" rx="16" ry="7" />
-                  <path d="M24 20 V62 C24 84 38 98 60 98 H100" />
-                  <path d="M56 20 V58 C56 74 66 84 80 84 H100" />
-                  <ellipse cx="100" cy="91" rx="7" ry="16" />
-                </g>
-                <g class="rapido-rod-cable">
-                  <path d="M37 20 V58 C37 74 48 86 66 86 H136" />
-                  <path d="M43 20 V57 C43 72 52 82 68 82 H136" />
-                  <path class="rapido-rod-head" d="M136 80 L150 84 L136 88 Z" />
-                </g>
+              <svg class="rapido-rod-schema-svg" viewBox="0 0 176 128" role="img" aria-hidden="true">
+                <path class="rapido-rod-pipe-body" d="M 58 18 V 50 A 36 36 0 0 0 94 86 H 118" />
+                <path class="rapido-rod-pipe-bore" d="M 58 18 V 50 A 36 36 0 0 0 94 86 H 118" />
+                <ellipse class="rapido-rod-pipe-open" cx="58" cy="18" rx="13" ry="5.5" />
+                <ellipse class="rapido-rod-pipe-open" cx="118" cy="86" rx="5.5" ry="13" />
+                <path class="rapido-rod-cable" d="M 58 10 V 50 A 36 36 0 0 0 94 86 H 148" />
+                <path class="rapido-rod-cable" d="M 58 14 V 50 A 36 36 0 0 0 94 86 H 148" />
+                <path class="rapido-rod-head" d="M148 82.2 L164 86 L148 89.8 Z" />
               </svg>
               <span class="rapido-rod-schema-meta"><span class="rapido-rod-schema-m">60</span>&nbsp;m push rod</span>
             </figcaption>
@@ -336,18 +328,14 @@ const configurationHeads = [
           <figure class="rapido-preview-reel">
             <img src="/images/rapido-tech-reel-90.jpg" alt="Rapido 90 wheeled reel cart" width="1800" height="1800" loading="lazy" />
             <figcaption class="rapido-rod-schema" aria-label="90 m push rod length">
-              <svg class="rapido-rod-schema-svg" viewBox="0 0 168 118" role="img" aria-hidden="true">
-                <g class="rapido-rod-pipe">
-                  <ellipse cx="40" cy="20" rx="16" ry="7" />
-                  <path d="M24 20 V62 C24 84 38 98 60 98 H100" />
-                  <path d="M56 20 V58 C56 74 66 84 80 84 H100" />
-                  <ellipse cx="100" cy="91" rx="7" ry="16" />
-                </g>
-                <g class="rapido-rod-cable">
-                  <path d="M37 20 V58 C37 74 48 86 66 86 H154" />
-                  <path d="M43 20 V57 C43 72 52 82 68 82 H154" />
-                  <path class="rapido-rod-head" d="M154 80 L168 84 L154 88 Z" />
-                </g>
+              <svg class="rapido-rod-schema-svg" viewBox="0 0 176 128" role="img" aria-hidden="true">
+                <path class="rapido-rod-pipe-body" d="M 58 18 V 50 A 36 36 0 0 0 94 86 H 118" />
+                <path class="rapido-rod-pipe-bore" d="M 58 18 V 50 A 36 36 0 0 0 94 86 H 118" />
+                <ellipse class="rapido-rod-pipe-open" cx="58" cy="18" rx="13" ry="5.5" />
+                <ellipse class="rapido-rod-pipe-open" cx="118" cy="86" rx="5.5" ry="13" />
+                <path class="rapido-rod-cable" d="M 58 10 V 50 A 36 36 0 0 0 94 86 H 160" />
+                <path class="rapido-rod-cable" d="M 58 14 V 50 A 36 36 0 0 0 94 86 H 160" />
+                <path class="rapido-rod-head" d="M160 82.2 L176 86 L160 89.8 Z" />
               </svg>
               <span class="rapido-rod-schema-meta"><span class="rapido-rod-schema-m">90</span>&nbsp;m push rod</span>
             </figcaption>
