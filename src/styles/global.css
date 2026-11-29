@@ -262,11 +262,10 @@
   .rapido-preview-reel{margin:0;display:flex;flex-direction:column;align-items:stretch;gap:14px;min-width:0}
   .rapido-preview-reels img{display:block;width:100%;height:auto;object-fit:contain;object-position:center center}
   .rapido-rod-schema{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0;padding:4px 2px 2px;min-width:0}
-  .rapido-rod-schema-svg{display:block;width:min(100%,168px);height:auto}
-  .rapido-rod-frame{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-  .rapido-rod-frame rect,.rapido-rod-frame circle{fill:#fff}
-  .rapido-rod-cable{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-  .rapido-rod-cable rect{fill:var(--accent);stroke:var(--accent)}
+  .rapido-rod-schema-svg{display:block;width:min(100%,176px);height:auto}
+  .rapido-rod-pipe{fill:none;stroke:var(--ink);stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+  .rapido-rod-cable{fill:none;stroke:var(--ink);stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+  .rapido-rod-head{fill:var(--ink);stroke:var(--ink);stroke-width:1.2;stroke-linejoin:miter}
   .rapido-rod-schema-meta{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;line-height:1.3;color:var(--muted);text-align:center}
   .rapido-rod-schema-m{color:var(--accent);font-weight:600}
   .rapido-preview-heads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px);width:100%;max-width:920px;margin:0 auto;padding:clamp(16px,2vw,28px);border:1px solid var(--line);background:#fff}
