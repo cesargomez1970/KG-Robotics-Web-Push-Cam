@@ -1,0 +1,202 @@
+---
+const heroImages = [
+  {
+    src: '/images/hero-carousel/rapido-canal-cable.png', width: 1133, height: 951, position: 'center 51.5%',
+    label: 'Canal-side inspection',
+    alt: 'A worker feeding the Rapido push rod into a manhole beside a canal.',
+  },
+  {
+    src: '/images/hero-carousel/rapido-manhole-cable.png', width: 1311, height: 627, position: 'right center',
+    label: 'Push rod at the manhole',
+    alt: 'A close-up of a worker guiding the red push rod into an open manhole.',
+  },
+  {
+    src: '/images/hero-carousel/rapido-street-cable.png', width: 990, height: 790, position: 'center 48%',
+    label: 'Street inspection crew',
+    alt: 'Two workers operating the Rapido push camera on a cobbled street.',
+  },
+];
+---
+
+<div class="hero-media" data-hero-carousel role="region" aria-roledescription="carousel" aria-label="Rapido inspection images">
+  <div id="rapido-hero-images" class="hero-carousel-frames" data-hero-frames aria-live="off">
+    {heroImages.map(({ src, width, height, position, alt }, index) => (
+      <img class="hero-carousel-image" data-hero-image src={src} width={width} height={height} alt={alt}
+        style={`object-position:${position}`} decoding="async" fetchpriority={index === 0 ? 'high' : 'low'}
+        aria-hidden={index === 0 ? 'false' : 'true'} />
+    ))}
+  </div>
+  <div class="hero-carousel-controls" data-hero-controls role="group" aria-label="Carousel controls" hidden>
+    <button type="button" class="hero-carousel-playback" aria-label="Pause slideshow" aria-controls="rapido-hero-images" data-hero-playback></button>
+    <button type="button" class="hero-carousel-arrow" aria-label="Previous image" aria-controls="rapido-hero-images" data-hero-step="-1"><span aria-hidden="true">‹</span></button>
+    {heroImages.map(({ label }, index) => (
+      <button type="button" class="hero-carousel-dot" aria-label={`Show ${label.toLowerCase()}`}
+        aria-controls="rapido-hero-images" aria-current={index === 0 ? 'true' : undefined} data-hero-index></button>
+    ))}
+    <button type="button" class="hero-carousel-arrow" aria-label="Next image" aria-controls="rapido-hero-images" data-hero-step="1"><span aria-hidden="true">›</span></button>
+  </div>
+</div>
+
+<script>
+  const carousel = document.querySelector('[data-hero-carousel]');
+  const controls = carousel?.querySelector<HTMLElement>('[data-hero-controls]');
+  const frames = carousel?.querySelector<HTMLElement>('[data-hero-frames]');
+  const playback = controls?.querySelector<HTMLButtonElement>('[data-hero-playback]');
+
+  if (frames && controls && playback) {
+    const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+    const slides = [...frames.querySelectorAll<HTMLImageElement>('[data-hero-image]')];
+    const indicators = [...controls.querySelectorAll<HTMLButtonElement>('[data-hero-index]')];
+    const canCrossfade = CSS.supports('mix-blend-mode', 'plus-lighter') && typeof Element.prototype.animate === 'function';
+    let activeIndex = 0;
+    let selection = 0;
+    let rotating = false;
+    let rotationTimer: number | undefined;
+    let fades: Animation[] = [];
+
+    function stopFades() {
+      fades.forEach(fade => fade.cancel());
+      fades = [];
+    }
+
+    async function showImage(index: number) {
+      const nextIndex = (index + slides.length) % slides.length;
+      const thisSelection = ++selection;
+      if (nextIndex === activeIndex) return;
+
+      const nextSlide = slides[nextIndex];
+      try {
+        if (!nextSlide.complete || !nextSlide.naturalWidth) await nextSlide.decode();
+      } catch {
+        return;
+      }
+      if (thisSelection !== selection) return;
+
+      const startingOpacities = canCrossfade && !motionPreference.matches
+        ? slides.map(slide => Number(getComputedStyle(slide).opacity))
+        : null;
+      stopFades();
+      slides[activeIndex].setAttribute('aria-hidden', 'true');
+      indicators[activeIndex].removeAttribute('aria-current');
+      nextSlide.setAttribute('aria-hidden', 'false');
+      indicators[nextIndex].setAttribute('aria-current', 'true');
+      activeIndex = nextIndex;
+
+      if (startingOpacities) {
+        slides.forEach((slide, slideIndex) => {
+          const targetOpacity = slideIndex === nextIndex ? 1 : 0;
+          const startOpacity = startingOpacities[slideIndex];
+          if (startOpacity !== targetOpacity) {
+            fades.push(slide.animate([{ opacity: startOpacity }, { opacity: targetOpacity }], {
+              duration: 720,
+              easing: 'ease-in-out',
+            }));
+          }
+        });
+      }
+    }
+
+    function scheduleRotation() {
+      window.clearInterval(rotationTimer);
+      if (rotating && !document.hidden) {
+        rotationTimer = window.setInterval(() => void showImage(activeIndex + 1), 6000);
+      }
+    }
+
+    const setRotation = (isRotating: boolean) => {
+      rotating = isRotating;
+      playback.toggleAttribute('data-paused', !rotating);
+      playback.setAttribute('aria-label', rotating ? 'Pause slideshow' : 'Play slideshow');
+      frames.setAttribute('aria-live', rotating ? 'off' : 'polite');
+      scheduleRotation();
+    };
+
+    const selectImage = (index: number) => {
+      void showImage(index);
+      scheduleRotation();
+    };
+
+    playback.addEventListener('click', () => setRotation(!rotating));
+    indicators.forEach((indicator, index) => {
+      indicator.addEventListener('click', () => selectImage(index));
+    });
+    controls.querySelectorAll<HTMLButtonElement>('[data-hero-step]').forEach(button => {
+      const step = Number(button.dataset.heroStep);
+      button.addEventListener('click', () => selectImage(activeIndex + step));
+    });
+    controls.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      selectImage(activeIndex + (event.key === 'ArrowRight' ? 1 : -1));
+    });
+    document.addEventListener('visibilitychange', scheduleRotation);
+    motionPreference.addEventListener('change', () => {
+      if (motionPreference.matches) {
+        stopFades();
+        setRotation(false);
+      }
+    });
+    setRotation(!motionPreference.matches);
+    controls.hidden = false;
+  }
+</script>
+
+<style>
+  .hero-media{
+    position:relative;
+    aspect-ratio:3/2;
+    overflow:hidden;
+  }
+  .hero-media::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:1;
+    pointer-events:none;
+    background:rgba(0,0,0,.27);
+  }
+  .hero-carousel-frames{
+    position:absolute;
+    inset:0;
+    isolation:isolate;
+  }
+  .hero-carousel-image{
+    position:absolute;
+    inset:0;
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:0;
+    mix-blend-mode:plus-lighter;
+  }
+  .hero-carousel-image[aria-hidden="false"]{opacity:1}
+  .hero-carousel-controls{
+    position:absolute;
+    z-index:4;
+    top:12px;
+    right:clamp(12px,3vw,32px);
+    display:flex;
+    border:1px solid rgba(255,255,255,.65);
+    background:rgba(13,14,17,.88);
+    color:#fff;
+  }
+  .hero-carousel-controls[hidden]{display:none}
+  .hero-carousel-controls button{
+    display:grid;
+    place-items:center;
+    width:40px;
+    height:44px;
+    border:0;
+    background:none;
+    color:inherit;
+    cursor:pointer;
+  }
+  .hero-carousel-controls button:hover{background:rgba(255,255,255,.14)}
+  .hero-carousel-controls button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+  .hero-carousel-playback::before{content:"";width:10px;height:12px;border-inline:3px solid currentColor}
+  .hero-carousel-playback[data-paused]::before{width:0;height:0;border:0;border-block:6px solid transparent;border-left:10px solid currentColor}
+  .hero-carousel-arrow{font:700 27px/1 var(--display)}
+  .hero-carousel-dot::before{content:"";width:8px;height:8px;border:1px solid #fff;border-radius:50%}
+  .hero-carousel-dot[aria-current="true"]::before{background:#fff}
+</style>
