@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroCarousel from '../components/HeroCarousel.astro';
 import SalesCtas from '../components/SalesCtas.astro';
 
 const title = 'Rapido Pro — Push Camera for Sewer Inspection | KG Robotics';
@@ -37,7 +38,7 @@ const rangeSpecs = [
 const systemComponents = [
   {
     title: 'Control Unit',
-    src: '/images/rapido-pro-system-03.png',
+    src: '/images/rapido-control-unit-isolated.png',
     alt: 'Rapido Pro control unit, angled view with touchscreen and keyboard',
     infographic: true,
     desc: 'The control console combines a 10.1″ touchscreen, physical keyboard and on-screen documentation. Record video and stills, export from USB or internal memory, and locate the head with the 512&nbsp;Hz sonde from one field station.',
@@ -239,18 +240,7 @@ const configurationHeads = [
 
 <BaseLayout title={title} description={description} activeFam="push">
   <section class="hero hero-plain" id="hero">
-    <div class="hero-bg" aria-hidden="true">
-      <video
-        autoplay
-        muted
-        loop
-        playsinline
-        preload="auto"
-        poster="/images/rapido-hero-city.jpg"
-      >
-        <source src="/videos/hero-rooftop-pushcam.mp4" type="video/mp4" />
-      </video>
-    </div>
+    <HeroCarousel />
     <div class="wrap">
       <div class="hero-grid">
         <span class="eyebrow">Push camera · Full HD</span>
@@ -266,8 +256,8 @@ const configurationHeads = [
     <div class="wrap">
       <div class="rapido-intro">
         <div class="rapido-intro-video">
-          <video autoplay muted loop playsinline preload="auto" aria-label="Rapido Pro push camera system">
-            <source src="/videos/Video%20Rapido%202026-11-24%2014%20MB.mp4" type="video/mp4" />
+          <video autoplay muted loop playsinline preload="auto" width="1080" height="1080" aria-label="Rapido Pro product film">
+            <source src="/videos/rapido-pro-revised-film.mp4" type="video/mp4" />
           </video>
         </div>
         <div class="rapido-intro-system pd-info">
@@ -296,7 +286,7 @@ const configurationHeads = [
         </p>
         <div class="rapido-preview-reels" aria-label="Rapido 30, 60 and 90 m reels">
           <figure class="rapido-preview-reel">
-            <img src="/images/rapido-tech-reel-30.jpg" alt="Rapido 30 wheeled reel cart" width="1800" height="1800" loading="lazy" />
+            <img src="/images/rapido-preview/reel-30.jpg" alt="Rapido 30 wheeled reel cart" width="1170" height="1535" loading="lazy" />
             <figcaption class="rapido-rod-schema" aria-label="30 m push rod length">
               <!-- IMG_9456: constant-Ø hollow 90° elbow; only exit rod length varies -->
               <svg class="rapido-rod-schema-svg" viewBox="0 0 200 136" role="img" aria-hidden="true">
@@ -311,7 +301,7 @@ const configurationHeads = [
             </figcaption>
           </figure>
           <figure class="rapido-preview-reel">
-            <img src="/images/rapido-tech-reel-60.jpg" alt="Rapido 60 wheeled reel cart" width="1800" height="1800" loading="lazy" />
+            <img src="/images/rapido-preview/reel-60.jpg" alt="Rapido 60 wheeled reel cart" width="1170" height="1535" loading="lazy" />
             <figcaption class="rapido-rod-schema" aria-label="60 m push rod length">
               <svg class="rapido-rod-schema-svg" viewBox="0 0 200 136" role="img" aria-hidden="true">
                 <path class="rapido-rod-pipe-body" d="M 70 28 V 52 A 36 36 0 0 0 106 88 H 136" />
@@ -325,7 +315,7 @@ const configurationHeads = [
             </figcaption>
           </figure>
           <figure class="rapido-preview-reel">
-            <img src="/images/rapido-tech-reel-90.jpg" alt="Rapido 90 wheeled reel cart" width="1800" height="1800" loading="lazy" />
+            <img src="/images/rapido-preview/reel-90.jpg" alt="Rapido 90 wheeled reel cart" width="1170" height="1535" loading="lazy" />
             <figcaption class="rapido-rod-schema" aria-label="90 m push rod length">
               <svg class="rapido-rod-schema-svg" viewBox="0 0 200 136" role="img" aria-hidden="true">
                 <path class="rapido-rod-pipe-body" d="M 70 28 V 52 A 36 36 0 0 0 106 88 H 136" />
@@ -349,11 +339,11 @@ const configurationHeads = [
         </p>
         <div class="rapido-preview-heads" aria-label="Axial self-levelling and pan rotate camera heads">
           <figure>
-            <img src="/images/rapido-kg41-camera.jpg" alt="KG41 axial self-levelling camera head" width="1024" height="1024" loading="lazy" />
+            <img src="/images/rapido-preview/kg41-comparison.png" alt="KG41 axial self-levelling camera head" width="735" height="420" loading="lazy" />
             <figcaption>Axial self levelling</figcaption>
           </figure>
           <figure>
-            <img src="/images/kg60/01a.jpg" alt="KG60 pan rotate camera head" width="1024" height="1024" loading="lazy" />
+            <img src="/images/rapido-preview/kg60-comparison.png" alt="KG60 pan rotate camera head" width="735" height="420" loading="lazy" />
             <figcaption>Pan rotate head</figcaption>
           </figure>
         </div>
