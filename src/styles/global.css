@@ -78,13 +78,11 @@
 
   .hero{position:relative;color:#fff;overflow:hidden;padding:115px 0 125px;background-color:var(--ink)}
   .hero.hero-plain{
-    --hero-copy-height:min(100%,max(420px,calc(100svh - var(--site-chrome))));
     padding:0;
   }
   .hero.hero-plain .wrap{
     position:absolute;
-    inset:0 0 auto;
-    height:var(--hero-copy-height);
+    inset:0;
     display:flex;
     align-items:center;
     justify-content:center;
@@ -265,28 +263,15 @@
   .rapido-features-copy{min-width:0}
   .rapido-features-panel .rapido-intro-features-head{margin-bottom:1em}
   .rapido-features-panel .rapido-intro-features{padding-left:4px}
-  .rapido-features-morph{position:relative;width:100%;aspect-ratio:1;background:#fff;border:1px solid var(--line);overflow:hidden;line-height:0}
-  .rapido-features-morph-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;opacity:0;pointer-events:none}
-  .rapido-features-morph.is-wire .rapido-features-morph-img.is-wire,
-  .rapido-features-morph.is-color .rapido-features-morph-img.is-color{opacity:1}
-  .rapido-features-morph.is-done .rapido-features-morph-img.is-color{opacity:1}
-  .rapido-features-morph.is-done .rapido-features-morph-img.is-wire{opacity:0}
+  .rapido-features-preview{width:100%;min-width:0;background:#fff;border:1px solid var(--line)}
   .rapido-preview-block{margin:0 0 clamp(40px,5vw,56px);padding:clamp(20px,2.6vw,32px);border:1px solid var(--line);background:linear-gradient(180deg,var(--paper-2) 0%,var(--paper) 42%)}
   .rapido-preview-head{margin:0 0 0.45em}
-  .rapido-preview-head .sec-head-name{white-space:normal}
   .rapido-preview-lead{margin:0 0 1.25em;max-width:48rem;font-family:var(--body);font-size:clamp(15.5px,1.1vw,17px);font-weight:400;line-height:1.6;color:var(--muted)}
   .rapido-preview-reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(4px,1vw,12px);width:100%;margin:0 0 clamp(20px,3vw,30px);padding:clamp(8px,1.3vw,16px);align-items:end;border:1px solid var(--line);background:#fff}
   .rapido-preview-reel{margin:0;display:flex;flex-direction:column;align-items:stretch;gap:5px;min-width:0}
-  .rapido-preview-reels img{display:block;width:100%;height:clamp(90px,24vw,265px);object-fit:contain;object-position:center bottom}
-  .rapido-rod-schema{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0;padding:4px 2px 2px;min-width:0}
-  .rapido-rod-schema-svg{display:block;width:min(100%,142px);height:auto}
-  .rapido-rod-pipe-body{fill:none;stroke:var(--ink);stroke-width:36;stroke-linecap:butt;stroke-linejoin:round}
-  .rapido-rod-pipe-bore{fill:none;stroke:#fff;stroke-width:32;stroke-linecap:butt;stroke-linejoin:round}
-  .rapido-rod-pipe-open{fill:#fff;stroke:var(--ink);stroke-width:1.6}
-  .rapido-rod-cable{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-  .rapido-rod-head{fill:var(--ink);stroke:none}
-  .rapido-rod-schema-meta{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;line-height:1.3;color:var(--muted);text-align:center}
-  .rapido-rod-schema-m{color:var(--accent);font-weight:600}
+  .rapido-preview-reel img{display:block;width:100%;height:clamp(90px,24vw,265px);object-fit:contain;object-position:center bottom}
+  .rapido-reel-caption{margin:0;padding:4px 2px 2px;font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;line-height:1.3;color:var(--muted);text-align:center}
+  .rapido-reel-caption span{color:var(--accent);font-weight:600}
   .rapido-preview-heads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.8vw,24px);width:100%;max-width:920px;margin:0 auto;padding:clamp(8px,1.2vw,16px);border:1px solid var(--line);background:#fff}
   .rapido-preview-heads figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px}
   .rapido-preview-heads img{display:block;width:100%;height:auto}
@@ -295,7 +280,6 @@
   .rapido-preview-block .rapido-preview-head + .rapido-preview-lead + .rapido-preview-heads{margin-top:0}
   .rapido-preview-block .title-call-block + .title-call-block{margin-top:0;padding-top:clamp(8px,1.2vw,14px)}
   .rapido-range-section-head,
-  .rapido-configurations-head,
   .rapido-components-section-head{padding-left:0;border-left:none}
   #system .rapido-intro-system.pd-info{padding:clamp(20px,2.5vw,28px);border:1px solid var(--line);background:var(--paper-2)}
   #system .rapido-intro-system.pd-info .desc{color:#3a3d44}
@@ -304,7 +288,7 @@
   .rapido-intro-video video{display:block;width:100%;height:auto;background:transparent;border:1px solid #15161a;box-shadow:none;outline:none;pointer-events:none;vertical-align:top}
   .rapido-intro-video video::-webkit-media-controls{display:none!important}
   .rapido-intro-features-head{margin:0 0 0.65em}
-  .rapido-intro-features-head .sec-head-name{display:block;margin-bottom:0;font-size:clamp(19px,1.96vw,28px);line-height:1.12;letter-spacing:-.015em;white-space:nowrap}
+  .rapido-intro-features-head .sec-head-name{display:block;margin-bottom:0;font-size:clamp(19px,1.96vw,28px);line-height:1.12;letter-spacing:-.015em;white-space:normal}
   .rapido-range-section-head{margin:0 0 12px}
   .rapido-components-section-head{margin:clamp(48px,7vw,72px) 0 12px}
   .system-components-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;width:100%;max-width:none;margin:0 0 36px}
@@ -312,6 +296,7 @@
   .system-component-card-visual{flex:0 0 38%;max-width:220px;margin:0;line-height:0;background:transparent;display:flex;align-items:center;justify-content:center;padding:18px 12px 18px 18px}
   .system-component-card-visual img{display:block;width:100%;height:auto;max-height:152px;object-fit:contain;object-position:center}
   .system-component-card-visual img.is-infographic{background:#fff}
+  .system-component-card-visual img.is-compact{width:min(55%,96px)}
   .system-component-card-body{display:flex;flex-direction:column;justify-content:center;flex:1;min-width:0;padding:20px 22px 22px 8px}
   .system-component-card-title{margin:0 0 10px;font-family:var(--display);font-size:clamp(18px,1.5vw,22px);font-weight:700;letter-spacing:-.01em;line-height:1.15;color:#15161a}
   .system-component-card-desc{margin:0;font-family:var(--body);font-size:15px;font-weight:400;line-height:1.6;color:#3a3d44}
@@ -324,9 +309,11 @@
   .rapido-intro-features-title{color:#15161a;font-family:var(--body);font-size:19px;font-weight:600;line-height:1.6}
   .rapido-intro-features-detail{color:#3a3d44;font-family:var(--body);font-size:17px;font-weight:400;line-height:1.65;margin-top:.35em}
   .rapido-range{display:grid;grid-template-columns:minmax(148px,210px) repeat(3,minmax(0,1fr));column-gap:18px;align-items:end;margin:0 0 clamp(16px,2.5vw,28px)}
-  .rapido-range-shot{width:100%;height:280px;margin-bottom:24px;object-fit:contain;object-position:center bottom}
-  .rapido-range-shot--60{height:302px}
-  .rapido-range-shot--90{height:398px;transform:translateY(24px)}
+  /* The three photos have different amounts of white canvas above the reels. */
+  .rapido-range-shot{position:relative;overflow:hidden;justify-self:center;width:min(100%,280px);aspect-ratio:1 / .73;margin-bottom:8px}
+  .rapido-range-shot--60{width:min(100%,302px);aspect-ratio:1 / .78}
+  .rapido-range-shot--90{width:min(100%,398px);aspect-ratio:1 / .92}
+  .rapido-range-shot img{position:absolute;inset:auto 0 0;display:block;width:100%;height:auto}
   .rapido-range-name{padding:6px 0 10px;text-align:center;font-family:var(--display);font-weight:700;font-size:clamp(18px,1.5vw,22px);letter-spacing:-.01em;line-height:1.15;color:#15161a}
   .rapido-range-name .o{color:var(--accent)}
   .rapido-range-label,.rapido-range-value{border-top:1px solid var(--line);padding:6px 0;font-family:var(--body);font-size:15px;line-height:1.25}
@@ -334,22 +321,7 @@
   .rapido-range-value{text-align:center;color:#15161a;font-weight:600}
   .rapido-range-label--sub,.rapido-range-value--sub{font-weight:400}
   .rapido-range-label--sub{padding-left:14px}
-  #configurations{scroll-margin-top:104px}
-  .rapido-configurations-head{margin:clamp(48px,7vw,72px) 0 12px}
-  .configurations-lead{margin:0 0 clamp(28px,4vw,40px);padding-left:19px;max-width:72ch;color:var(--muted);font-size:16.5px;line-height:1.65}
-  .config-diagram{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;justify-items:center;padding:clamp(20px,3vw,32px);border:1px solid var(--line);background:#fff;margin-bottom:clamp(24px,3vw,36px)}
-  .config-diagram__svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-  .config-diagram__paths path{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:square;stroke-linejoin:miter;vector-effect:non-scaling-stroke;opacity:.75}
-  .config-diagram__paths circle{fill:var(--accent);opacity:.9}
-  .config-diagram__stack{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:center;align-self:center;width:100%;max-width:220px;gap:clamp(18px,2.5vw,28px)}
-  .config-diagram__stack--reels{justify-self:center}
-  .config-node{position:relative;z-index:1;margin:0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:0}
-  .config-node img{width:100%;max-width:200px;height:auto;max-height:168px;object-fit:contain;display:block;margin:0 0 4px}
-  .config-node--control{align-self:center}
-  .config-node--control img{max-width:min(260px,100%);max-height:none;object-fit:contain;object-position:center;margin-bottom:6px}
-  .config-node-label{margin:0;padding-top:0;font-family:var(--display);font-weight:700;font-size:clamp(16px,1.35vw,19px);line-height:1.15;color:#15161a}
-  .config-node-label small{display:block;margin-top:2px;font-family:var(--body);font-weight:500;font-size:13px;line-height:1.25;color:var(--muted)}
-  #hero,#system-features,#characteristics,#components,#configurations{scroll-margin-top:104px}
+  #hero,#rapido-preview,#system-features,#characteristics,#components{scroll-margin-top:104px}
   .rapido-page-anchor{height:0;overflow:hidden;pointer-events:none}
   .sec-head.sec-head--intro p{margin:0;color:#15161a;font-family:var(--body);font-size:19px;line-height:1.6;font-weight:400}
   .sec-head.sec-head--intro p+p{margin-top:1.15em}
@@ -616,8 +588,7 @@
   .camera-feature-visual--infographic,.camera-feature-visual--infographic .pd-carousel--infographic{background:#fff}
   .camera-feature-visual--infographic img.is-infographic,.pd-carousel--infographic .pd-carousel-slide.is-infographic{background:#fff}
   .camera-feature-visual--stacked{align-items:stretch;justify-content:stretch;padding:clamp(12px,2vw,20px)}
-  .camera-feature-visual-stack{display:flex;flex-direction:column;gap:12px;width:100%;height:100%;min-height:100%}
-  .camera-feature-visual--stacked .camera-feature-visual-stack img{flex:1 1 0;min-height:0;width:100%;object-fit:contain}
+  .camera-feature-visual-stack{display:flex;flex-direction:column;justify-content:center;gap:12px;width:100%;min-width:0}
   .camera-feature-copy{padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;justify-content:flex-start}
   .camera-feature-copy h2{font-size:clamp(26px,3.2vw,40px);font-weight:800;margin:12px 0 16px;text-transform:none}
   .camera-feature-copy p{margin:0;color:#3a3d44;font-size:16.5px;line-height:1.65}
@@ -720,17 +691,12 @@
     .rapido-preview-block{padding:18px 14px}
     .rapido-features-panel{padding:22px 18px}
     .rapido-features-layout{grid-template-columns:1fr;gap:22px}
-    .rapido-features-morph{max-width:420px;margin:0 auto}
+    .rapido-features-preview{max-width:420px;margin:0 auto}
     .rapido-preview-reels,.rapido-preview-heads{padding:8px}
     .rapido-preview-heads{max-width:none}
     .rapido-preview-reels{gap:2px}
     #rapido-range{padding:14px 12px}
     .rapido-range{grid-template-columns:minmax(96px,120px) repeat(3,minmax(0,1fr));column-gap:8px}
-    .rapido-range-shot{height:150px;margin-bottom:12px}
-    .rapido-range-shot--60{height:162px}
-    .rapido-range-shot--90{height:210px;transform:translateY(12px)}
-    .config-diagram{grid-template-columns:1fr;gap:28px}
-    .config-diagram__stack{max-width:none}
     .rapido-range-label,.rapido-range-value{padding:5px 0;font-size:12px}
     .hero-v3-intro{flex-direction:column;gap:20px}
     .hero-v3-lead-col{flex:1 1 auto;max-width:none}

@@ -1,0 +1,119 @@
+<figure class="push-rod-animation">
+  <video
+    src="/videos/rapido-push-rod-length.mp4"
+    poster="/images/rapido-push-rod-length-start.jpg"
+    width="1440"
+    height="450"
+    muted
+    playsinline
+    preload="none"
+    aria-label="Animated comparison of the 30, 60 and 90 metre push rods on the same scale"
+  ></video>
+  <img
+    src="/images/rapido-push-rod-length-complete.jpg"
+    alt="Push rod lengths of 30, 60 and 90 metres on the same scale"
+    width="1440"
+    height="450"
+    loading="lazy"
+    hidden
+  />
+  <span class="push-rod-first-row" aria-hidden="true"></span>
+</figure>
+
+<script is:inline>
+  (() => {
+    const chart = document.currentScript.previousElementSibling;
+    const video = chart.querySelector('video');
+    const still = chart.querySelector('img');
+    const firstRow = chart.querySelector('.push-rod-first-row');
+    const header = document.querySelector('header.site');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let observer;
+    let headerObserver;
+    let firstRowVisible = false;
+    let started = false;
+    let topInset = -1;
+
+    function showStill() {
+      observer?.disconnect();
+      headerObserver?.disconnect();
+      video.pause();
+      video.hidden = true;
+      still.hidden = false;
+    }
+
+    if (reducedMotion.matches || !('IntersectionObserver' in window)) {
+      showStill();
+      return;
+    }
+
+    function syncPlayback() {
+      if (video.hidden || video.ended) return;
+
+      if (document.hidden) {
+        video.pause();
+      } else if (video.paused && (started || firstRowVisible)) {
+        started = true;
+        observer.disconnect();
+        headerObserver?.disconnect();
+        video.play().catch((error) => {
+          if (error.name !== 'AbortError') showStill();
+        });
+      }
+    }
+
+    function observeViewport() {
+      const height = header?.offsetHeight ?? 0;
+      if (topInset === height || started || video.hidden) return;
+
+      observer?.disconnect();
+      topInset = height;
+      firstRowVisible = false;
+      observer = new IntersectionObserver(([entry]) => {
+        firstRowVisible = entry.isIntersecting && entry.intersectionRatio === 1;
+        syncPlayback();
+      }, { rootMargin: `-${height}px 0px 0px 0px`, threshold: 1 });
+      observer.observe(firstRow);
+    }
+
+    video.muted = true;
+    video.addEventListener('error', showStill);
+    document.addEventListener('visibilitychange', syncPlayback);
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) showStill();
+    });
+    observeViewport();
+    if (header && 'ResizeObserver' in window) {
+      headerObserver = new ResizeObserver(observeViewport);
+      headerObserver.observe(header);
+    }
+  })();
+</script>
+
+<style>
+  .push-rod-animation {
+    grid-column: 1 / -1;
+    position: relative;
+    width: min(100%, 56rem);
+    min-width: 0;
+    margin: 0 auto;
+  }
+
+  .push-rod-animation > :is(video, img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .push-rod-first-row {
+    /* The 30 m row is centered 38% down the video. */
+    position: absolute;
+    inset: 36% 0 auto;
+    height: 6%;
+    pointer-events: none;
+  }
+
+  .push-rod-animation > [hidden] {
+    display: none;
+  }
+</style>

@@ -1,0 +1,136 @@
+<div class="hero-video" data-hero-video>
+  <video
+    id="rapido-hero-video"
+    width="1280"
+    height="720"
+    poster="/images/rapido-inspection-hero.jpg"
+    preload="none"
+    muted
+    loop
+    playsinline
+    aria-label="RAPIDO pipe inspection system in use"
+  >
+    <source src="/videos/rapido-inspection-hero.mp4" type="video/mp4" />
+  </video>
+  <button
+    class="hero-video-playback"
+    type="button"
+    aria-label="Play header video"
+    aria-controls="rapido-hero-video"
+    hidden
+  ></button>
+</div>
+
+<script>
+  const hero = document.querySelector<HTMLElement>('[data-hero-video]');
+  const video = hero?.querySelector('video');
+  const playback = hero?.querySelector('button');
+
+  if (video && playback) {
+    const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+    let wantsPlayback = !motionPreference.matches;
+    let visible = !('IntersectionObserver' in window);
+
+    const syncPlayback = () => {
+      playback.setAttribute('aria-label', wantsPlayback ? 'Pause header video' : 'Play header video');
+      if (!wantsPlayback || !visible || document.hidden) {
+        video.pause();
+      } else if (video.paused) {
+        video.play().catch(error => {
+          if (error.name === 'AbortError') return;
+          wantsPlayback = false;
+          syncPlayback();
+        });
+      }
+    };
+
+    playback.addEventListener('click', () => {
+      wantsPlayback = !wantsPlayback;
+      syncPlayback();
+    });
+    document.addEventListener('visibilitychange', syncPlayback);
+    motionPreference.addEventListener('change', event => {
+      wantsPlayback = !event.matches;
+      syncPlayback();
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        syncPlayback();
+      }).observe(video);
+    }
+    playback.hidden = false;
+    syncPlayback();
+  }
+</script>
+
+<style>
+  .hero-video {
+    position: relative;
+    height: clamp(370px, 62svh, 580px);
+  }
+
+  .hero-video video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 58% 54%;
+  }
+
+  .hero-video::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    pointer-events: none;
+    background: rgb(0 0 0 / 39%);
+  }
+
+  .hero-video-playback {
+    position: absolute;
+    z-index: 4;
+    top: 12px;
+    right: clamp(12px, 3vw, 32px);
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgb(255 255 255 / 65%);
+    background: rgb(13 14 17 / 82%);
+    color: #fff;
+    cursor: pointer;
+  }
+
+  .hero-video-playback[hidden] {
+    display: none;
+  }
+
+  .hero-video-playback:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -4px;
+  }
+
+  .hero-video-playback::before {
+    content: "";
+    border-block: 6px solid transparent;
+    border-left: 10px solid currentColor;
+  }
+
+  .hero-video-playback[aria-label="Pause header video"]::before {
+    width: 10px;
+    height: 12px;
+    border: 0;
+    border-inline: 3px solid currentColor;
+  }
+
+  @media (max-width: 860px) {
+    .hero-video {
+      height: auto;
+      aspect-ratio: 16 / 9;
+    }
+
+    .hero-video::after {
+      display: none;
+    }
+  }
+</style>

@@ -37,7 +37,7 @@ const { title, description, activeFam = null } = Astro.props;
   <div class="wrap nav">
     <Logo />
     <ul class="menu" id="menu">
-      <li class={activeFam === 'push' ? 'has active' : 'has'} data-fam="push"><a href="/#hero">RAPIDO CAMERA SYSTEM<span class="bar"></span></a><div class="dropdown"><a href="/#system-features">System Features</a><a href="/#characteristics">Technical Specifications</a><a href="/#configurations">System Configurations</a><a href="/#components">Components</a></div></li>
+      <li class={activeFam === 'push' ? 'has active' : 'has'} data-fam="push"><a href="/#hero">RAPIDO CAMERA SYSTEM<span class="bar"></span></a><div class="dropdown"><a href="/#system-features">System Features</a><a href="/#characteristics">Technical Specifications</a><a href="/#components">Components</a></div></li>
       <li><a href="/distributors">Sales Network</a></li>
       <li class={activeFam === 'contact' ? 'active' : undefined}><a href="/contact">Contact</a></li>
       <li class:list={['menu-partner', { active: activeFam === 'partner' }]}><a href="/partner-portal">Partner Login</a></li>

@@ -1,0 +1,215 @@
+---
+interface Props {
+  src: string;
+  poster: string;
+  label: string;
+  width: number;
+  height: number;
+  transparentCue?: boolean;
+  endFrame?: string;
+}
+
+const { src, poster, label, width, height, transparentCue = false, endFrame } = Astro.props;
+---
+
+<button
+  type="button"
+  class:list={['animation-preview', { 'animation-preview--transparent-cue': transparentCue }]}
+  aria-label={`Play ${label} animation`}
+  data-animation-label={label}
+  style={`--animation-ratio: ${width} / ${height}`}
+>
+  <span class="animation-preview__frame" aria-hidden="true">
+    <img src={poster} alt="" width={width} height={height} loading="lazy" />
+    <video src={src} width={width} height={height} muted playsinline loop={!endFrame} preload="none"></video>
+    {endFrame && (
+      <img class="animation-preview__end-frame" src={endFrame} alt="" width={width} height={height} loading="lazy" />
+    )}
+  </span>
+  <span class="animation-preview__cue" aria-hidden="true">
+    <svg class="animation-preview__play-icon" width="17" height="17" viewBox="0 0 20 20" fill="none">
+      <circle cx="10" cy="10" r="8.5" stroke="currentColor" />
+      <path d="M8 6.5 13.5 10 8 13.5Z" fill="currentColor" />
+    </svg>
+    <svg class="animation-preview__pause-icon" width="17" height="17" viewBox="0 0 20 20" fill="none">
+      <circle cx="10" cy="10" r="8.5" stroke="currentColor" />
+      <path d="M8 6.5v7m4-7v7" stroke="currentColor" stroke-width="1.5" />
+    </svg>
+    <span class="animation-preview__hover">Hover to animate</span>
+    <span class="animation-preview__play">Play animation</span>
+    <span class="animation-preview__pause">Pause animation</span>
+  </span>
+</button>
+
+<script is:inline>
+  (() => {
+    const button = document.currentScript.previousElementSibling;
+    const video = button.querySelector('video');
+    const endFrame = button.querySelector('.animation-preview__end-frame');
+    const label = button.dataset.animationLabel;
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let active = false;
+    let fromHover = false;
+    let playbackRequest = 0;
+
+    function stop() {
+      playbackRequest += 1;
+      active = false;
+      fromHover = false;
+      video.pause();
+      delete button.dataset.active;
+      delete button.dataset.playing;
+      button.setAttribute('aria-label', `Play ${label} animation`);
+    }
+
+    function start(hover) {
+      if (button.hasAttribute('data-complete')) return;
+      const request = ++playbackRequest;
+      active = true;
+      fromHover = hover;
+      button.dataset.active = '';
+      button.setAttribute('aria-label', `Pause ${label} animation`);
+      video.muted = true;
+      video.currentTime = 0;
+      video.play().catch(() => {
+        if (playbackRequest === request) stop();
+      });
+    }
+
+    video.addEventListener('playing', () => {
+      if (active) button.dataset.playing = '';
+    });
+    video.addEventListener('error', stop);
+    if (endFrame) {
+      video.addEventListener('ended', () => {
+        active = false;
+        fromHover = false;
+        delete button.dataset.active;
+        button.dataset.complete = '';
+        button.setAttribute('aria-disabled', 'true');
+        button.setAttribute('aria-label', `${label} animation completed`);
+
+        const revealEndFrame = () => { button.dataset.endFrameVisible = ''; };
+        if (endFrame.complete && endFrame.naturalWidth) revealEndFrame();
+        else endFrame.addEventListener('load', revealEndFrame, { once: true });
+      }, { once: true });
+    }
+    button.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse' && !reducedMotion.matches && !active) start(true);
+    });
+    button.addEventListener('pointerleave', () => {
+      if (fromHover && !endFrame) stop();
+    });
+    button.addEventListener('click', () => {
+      if (active) stop();
+      else start(false);
+    });
+    reducedMotion.addEventListener('change', (event) => {
+      if (event.matches && fromHover) stop();
+    });
+  })();
+</script>
+
+<style>
+  .animation-preview {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: #fff;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .animation-preview:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .animation-preview__frame {
+    position: relative;
+    display: block;
+    aspect-ratio: var(--animation-ratio);
+  }
+
+  .animation-preview__frame img,
+  .animation-preview__frame video {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+  }
+
+  .animation-preview__hover,
+  .animation-preview__pause,
+  .animation-preview__pause-icon {
+    display: none;
+  }
+
+  .animation-preview__frame video,
+  .animation-preview__end-frame {
+    opacity: 0;
+  }
+
+  .animation-preview[data-playing] video,
+  .animation-preview[data-end-frame-visible] .animation-preview__end-frame {
+    opacity: 1;
+  }
+
+  .animation-preview__cue {
+    position: absolute;
+    inset: auto auto 12px 50%;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transform: translateX(-50%);
+    padding: 7px 11px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #fff;
+    font: 600 14px/1.1 var(--body);
+    white-space: nowrap;
+  }
+
+  .animation-preview__cue svg {
+    color: var(--accent);
+  }
+
+  .animation-preview--transparent-cue .animation-preview__cue {
+    inset: 10px auto auto 10px;
+    gap: 5px;
+    padding: 5px 8px;
+    background: transparent;
+    font-size: clamp(12px, 2.4vw, 14px);
+    transform: none;
+  }
+
+  .animation-preview--transparent-cue[data-playing] .animation-preview__cue,
+  .animation-preview[data-complete] .animation-preview__cue {
+    visibility: hidden;
+  }
+
+  .animation-preview[data-complete] {
+    cursor: default;
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .animation-preview:not(:focus-visible) .animation-preview__hover { display: inline; }
+    .animation-preview:not(:focus-visible) .animation-preview__play { display: none; }
+  }
+
+  .animation-preview[data-active] .animation-preview__hover,
+  .animation-preview[data-active] .animation-preview__play,
+  .animation-preview[data-active] .animation-preview__play-icon {
+    display: none;
+  }
+
+  .animation-preview[data-active] .animation-preview__pause,
+  .animation-preview[data-active] .animation-preview__pause-icon {
+    display: inline;
+  }
+</style>
