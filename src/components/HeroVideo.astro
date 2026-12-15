@@ -16,6 +16,8 @@
     class="hero-video-playback"
     type="button"
     aria-label="Play header video"
+    data-play-label="Play header video"
+    data-pause-label="Pause header video"
     aria-controls="rapido-hero-video"
     hidden
   ></button>
@@ -31,8 +33,13 @@
     let wantsPlayback = !motionPreference.matches;
     let visible = !('IntersectionObserver' in window);
 
+    const syncLabel = () => {
+      playback.toggleAttribute('data-playing', wantsPlayback);
+      playback.setAttribute('aria-label', wantsPlayback ? playback.dataset.pauseLabel! : playback.dataset.playLabel!);
+    };
+    document.addEventListener('kg:language', syncLabel);
     const syncPlayback = () => {
-      playback.setAttribute('aria-label', wantsPlayback ? 'Pause header video' : 'Play header video');
+      syncLabel();
       if (!wantsPlayback || !visible || document.hidden) {
         video.pause();
       } else if (video.paused) {
@@ -116,7 +123,7 @@
     border-left: 10px solid currentColor;
   }
 
-  .hero-video-playback[aria-label="Pause header video"]::before {
+  .hero-video-playback[data-playing]::before {
     width: 10px;
     height: 12px;
     border: 0;

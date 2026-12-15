@@ -16,7 +16,9 @@ const { src, poster, label, width, height, transparentCue = false, endFrame } = 
   type="button"
   class:list={['animation-preview', { 'animation-preview--transparent-cue': transparentCue }]}
   aria-label={`Play ${label} animation`}
-  data-animation-label={label}
+  data-play-label={`Play ${label} animation`}
+  data-pause-label={`Pause ${label} animation`}
+  data-complete-label={endFrame ? `${label} animation completed` : undefined}
   style={`--animation-ratio: ${width} / ${height}`}
 >
   <span class="animation-preview__frame" aria-hidden="true">
@@ -46,11 +48,16 @@ const { src, poster, label, width, height, transparentCue = false, endFrame } = 
     const button = document.currentScript.previousElementSibling;
     const video = button.querySelector('video');
     const endFrame = button.querySelector('.animation-preview__end-frame');
-    const label = button.dataset.animationLabel;
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     let active = false;
     let fromHover = false;
     let playbackRequest = 0;
+
+    function syncLabel() {
+      const {playLabel, pauseLabel, completeLabel} = button.dataset;
+      button.setAttribute('aria-label', button.hasAttribute('data-complete') ? completeLabel : active ? pauseLabel : playLabel);
+    }
+    document.addEventListener('kg:language', syncLabel);
 
     function stop() {
       playbackRequest += 1;
@@ -59,7 +66,7 @@ const { src, poster, label, width, height, transparentCue = false, endFrame } = 
       video.pause();
       delete button.dataset.active;
       delete button.dataset.playing;
-      button.setAttribute('aria-label', `Play ${label} animation`);
+      syncLabel();
     }
 
     function start(hover) {
@@ -68,7 +75,7 @@ const { src, poster, label, width, height, transparentCue = false, endFrame } = 
       active = true;
       fromHover = hover;
       button.dataset.active = '';
-      button.setAttribute('aria-label', `Pause ${label} animation`);
+      syncLabel();
       video.muted = true;
       video.currentTime = 0;
       video.play().catch(() => {
@@ -87,7 +94,7 @@ const { src, poster, label, width, height, transparentCue = false, endFrame } = 
         delete button.dataset.active;
         button.dataset.complete = '';
         button.setAttribute('aria-disabled', 'true');
-        button.setAttribute('aria-label', `${label} animation completed`);
+        syncLabel();
 
         const revealEndFrame = () => { button.dataset.endFrameVisible = ''; };
         if (endFrame.complete && endFrame.naturalWidth) revealEndFrame();

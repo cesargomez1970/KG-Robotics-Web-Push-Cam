@@ -1,0 +1,45 @@
+---
+import KgLogo from '../../public/logo_v6_regular.svg';
+
+interface Props {
+  src: string;
+  alt: string;
+}
+
+const { src, alt } = Astro.props;
+---
+
+<span class="control-unit-photo">
+  <img class="is-infographic" src={src} alt={alt} loading="lazy" width="1254" height="1254" />
+  <svg class="imprint" viewBox="0 0 1254 1254" aria-hidden="true" focusable="false">
+    <!-- Match the keyboard edges in the original photo, centred between the two screws. -->
+    <g transform="matrix(.425 -.106 .193 .304 518 831)">
+      <KgLogo width="567" height="112" overflow="visible" />
+    </g>
+  </svg>
+</span>
+
+<style>
+  .control-unit-photo {
+    position: relative;
+    width: 100%;
+  }
+  .imprint {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: .94;
+  }
+  .imprint :global(rect) {
+    fill: none;
+    stroke: white;
+    stroke-width: 7;
+  }
+  .imprint :global(path[fill]:not([fill="none"])) {
+    fill: white;
+    stroke: white;
+    stroke-width: 32;
+  }
+</style>

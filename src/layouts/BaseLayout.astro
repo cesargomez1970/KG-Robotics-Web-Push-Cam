@@ -6,9 +6,10 @@ interface Props {
   title: string;
   description: string;
   activeFam?: string | null;
+  partnerPortal?: boolean;
 }
 
-const { title, description, activeFam = null } = Astro.props;
+const { title, description, activeFam = null, partnerPortal = false } = Astro.props;
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -26,10 +27,10 @@ const { title, description, activeFam = null } = Astro.props;
 <div class="topbar"><div class="wrap wrap--topbar">
   <div class="tb-right">
     <span class="langsel">
-      <a data-lang="en" class="on" href="#">EN</a>
-      <a data-lang="pl" href="#">PL</a>
-      <a data-lang="de" href="#">DE</a>
-      <a data-lang="fr" href="#">FR</a>
+      <a data-lang="en" lang="en" class="on" href="?lang=en">EN</a>
+      <a data-lang="pl" lang="pl" href="?lang=pl">PL</a>
+      <a data-lang="de" lang="de" href="?lang=de">DE</a>
+      <a data-lang="fr" lang="fr" href="?lang=fr">FR</a>
     </span>
   </div>
 </div></div>
@@ -43,7 +44,7 @@ const { title, description, activeFam = null } = Astro.props;
       <li class:list={['menu-partner', { active: activeFam === 'partner' }]}><a href="/partner-portal">Partner Login</a></li>
       <li class={activeFam === 'about' ? 'has active' : 'has'} data-fam="about"><a href="/about">About Us<span class="bar"></span></a><div class="dropdown"><a href="/who-we-are">Who we are</a><a href="/history">History</a></div></li>
     </ul>
-    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <button class="burger" id="burger" aria-label="Menu" aria-controls="menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
 <main id="app">
@@ -53,7 +54,7 @@ const { title, description, activeFam = null } = Astro.props;
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <Logo variant="light" />
+        <Logo />
         <p class="fdesc">Rapido Pro Full HD push-camera systems for sewer inspection. Engineered and manufactured in Poland.</p>
       </div>
       <div><h4>Product</h4><ul>
@@ -78,6 +79,7 @@ const { title, description, activeFam = null } = Astro.props;
   </div>
 </footer>
 <script is:inline src="/js/i18n.js"></script>
+{partnerPortal && <script is:inline src="/js/partners/i18n.js"></script>}
 <script is:inline src="/js/site.js"></script>
 </body>
 </html>

@@ -1,39 +1,40 @@
 ---
 const heroImages = [
   {
-    src: '/images/hero-carousel/rapido-canal-cable.png', width: 1133, height: 951, position: 'center 51.5%',
+    src: '/images/hero-carousel/rapido-canal-cable.png', width: 1133, height: 951, position: '96% 62%', zoom: 1.325,
     label: 'Canal-side inspection',
     alt: 'A worker feeding the Rapido push rod into a manhole beside a canal.',
   },
   {
-    src: '/images/hero-carousel/rapido-manhole-cable.png', width: 1311, height: 627, position: 'right center',
+    src: '/images/hero-carousel/rapido-manhole-cable.png', width: 1311, height: 627, position: '74% center',
     label: 'Push rod at the manhole',
     alt: 'A close-up of a worker guiding the red push rod into an open manhole.',
   },
   {
-    src: '/images/hero-carousel/rapido-street-cable.png', width: 990, height: 790, position: 'center 48%',
-    label: 'Street inspection crew',
-    alt: 'Two workers operating the Rapido push camera on a cobbled street.',
+    src: '/images/hero-carousel/rapido-operator-reel.png', width: 1448, height: 1086, position: '6% center',
+    label: 'Operator and reel',
+    alt: 'An operator adjusts the Rapido control unit while guiding the red push rod into a manhole.',
   },
 ];
 ---
 
-<div class="hero-media" data-hero-carousel role="region" aria-roledescription="carousel" aria-label="Rapido inspection images">
+<div class="hero-media" data-hero-carousel role="region" aria-label="Rapido inspection images">
   <div id="rapido-hero-images" class="hero-carousel-frames" data-hero-frames aria-live="off">
-    {heroImages.map(({ src, width, height, position, alt }, index) => (
+    {heroImages.map(({ src, width, height, position, zoom = 1, alt }, index) => (
       <img class="hero-carousel-image" data-hero-image src={src} width={width} height={height} alt={alt}
-        style={`object-position:${position}`} decoding="async" fetchpriority={index === 0 ? 'high' : 'low'}
+        style={`--focus:${position};--zoom:${zoom}`} loading="lazy" decoding="async" fetchpriority="low"
         aria-hidden={index === 0 ? 'false' : 'true'} />
     ))}
   </div>
   <div class="hero-carousel-controls" data-hero-controls role="group" aria-label="Carousel controls" hidden>
-    <button type="button" class="hero-carousel-playback" aria-label="Pause slideshow" aria-controls="rapido-hero-images" data-hero-playback></button>
-    <button type="button" class="hero-carousel-arrow" aria-label="Previous image" aria-controls="rapido-hero-images" data-hero-step="-1"><span aria-hidden="true">‹</span></button>
+    <button type="button" class="hero-carousel-playback" aria-label="Pause slideshow" aria-controls="rapido-hero-images"
+      data-play-label="Play slideshow" data-pause-label="Pause slideshow" data-hero-playback></button>
+    <button type="button" class="hero-carousel-arrow" aria-label="Previous image" aria-controls="rapido-hero-images" data-hero-step="-1"></button>
     {heroImages.map(({ label }, index) => (
       <button type="button" class="hero-carousel-dot" aria-label={`Show ${label.toLowerCase()}`}
         aria-controls="rapido-hero-images" aria-current={index === 0 ? 'true' : undefined} data-hero-index></button>
     ))}
-    <button type="button" class="hero-carousel-arrow" aria-label="Next image" aria-controls="rapido-hero-images" data-hero-step="1"><span aria-hidden="true">›</span></button>
+    <button type="button" class="hero-carousel-arrow" aria-label="Next image" aria-controls="rapido-hero-images" data-hero-step="1"></button>
   </div>
 </div>
 
@@ -51,6 +52,7 @@ const heroImages = [
     let activeIndex = 0;
     let selection = 0;
     let rotating = false;
+    let visible = !('IntersectionObserver' in window);
     let rotationTimer: number | undefined;
     let fades: Animation[] = [];
 
@@ -98,15 +100,20 @@ const heroImages = [
 
     function scheduleRotation() {
       window.clearInterval(rotationTimer);
-      if (rotating && !document.hidden) {
+      if (rotating && visible && !document.hidden) {
         rotationTimer = window.setInterval(() => void showImage(activeIndex + 1), 6000);
       }
     }
 
+    const updateLabel = () => {
+      const { playLabel, pauseLabel } = playback.dataset;
+      playback.setAttribute('aria-label', (rotating ? pauseLabel : playLabel) ?? '');
+    };
+
     const setRotation = (isRotating: boolean) => {
       rotating = isRotating;
       playback.toggleAttribute('data-paused', !rotating);
-      playback.setAttribute('aria-label', rotating ? 'Pause slideshow' : 'Play slideshow');
+      updateLabel();
       frames.setAttribute('aria-live', rotating ? 'off' : 'polite');
       scheduleRotation();
     };
@@ -129,6 +136,29 @@ const heroImages = [
       event.preventDefault();
       selectImage(activeIndex + (event.key === 'ArrowRight' ? 1 : -1));
     });
+    let startX = 0;
+    let startY = 0;
+    frames.addEventListener('pointerdown', event => {
+      if (event.pointerType !== 'touch' || !event.isPrimary) return;
+      frames.setPointerCapture(event.pointerId);
+      startX = event.clientX;
+      startY = event.clientY;
+    });
+    frames.addEventListener('pointerup', event => {
+      if (!frames.hasPointerCapture(event.pointerId)) return;
+      const dx = event.clientX - startX;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(event.clientY - startY)) {
+        selectImage(activeIndex + (dx < 0 ? 1 : -1));
+      }
+    });
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        scheduleRotation();
+      });
+      observer.observe(frames);
+    }
+    document.addEventListener('kg:language', updateLabel);
     document.addEventListener('visibilitychange', scheduleRotation);
     motionPreference.addEventListener('change', () => {
       if (motionPreference.matches) {
@@ -142,23 +172,12 @@ const heroImages = [
 </script>
 
 <style>
-  .hero-media{
-    position:relative;
-    aspect-ratio:3/2;
-    overflow:hidden;
-  }
-  .hero-media::after{
-    content:"";
-    position:absolute;
-    inset:0;
-    z-index:1;
-    pointer-events:none;
-    background:rgba(0,0,0,.27);
-  }
   .hero-carousel-frames{
-    position:absolute;
-    inset:0;
+    position:relative;
+    aspect-ratio:8/7;
+    overflow:hidden;
     isolation:isolate;
+    touch-action:pan-y pinch-zoom;
   }
   .hero-carousel-image{
     position:absolute;
@@ -167,36 +186,41 @@ const heroImages = [
     width:100%;
     height:100%;
     object-fit:cover;
+    object-position:var(--focus);
+    transform-origin:var(--focus);
+    transform:scale(var(--zoom));
     opacity:0;
     mix-blend-mode:plus-lighter;
   }
   .hero-carousel-image[aria-hidden="false"]{opacity:1}
   .hero-carousel-controls{
-    position:absolute;
-    z-index:4;
-    top:12px;
-    right:clamp(12px,3vw,32px);
     display:flex;
-    border:1px solid rgba(255,255,255,.65);
-    background:rgba(13,14,17,.88);
-    color:#fff;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    margin-top:6px;
+    color:var(--ink);
   }
   .hero-carousel-controls[hidden]{display:none}
   .hero-carousel-controls button{
     display:grid;
     place-items:center;
-    width:40px;
+    width:44px;
     height:44px;
     border:0;
     background:none;
     color:inherit;
     cursor:pointer;
   }
-  .hero-carousel-controls button:hover{background:rgba(255,255,255,.14)}
-  .hero-carousel-controls button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+  .hero-carousel-controls button:hover{background:var(--paper-2)}
+  .hero-carousel-controls button:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+  @media (min-width:360px){
+    .hero-carousel-playback{position:absolute;left:0}
+  }
   .hero-carousel-playback::before{content:"";width:10px;height:12px;border-inline:3px solid currentColor}
   .hero-carousel-playback[data-paused]::before{width:0;height:0;border:0;border-block:6px solid transparent;border-left:10px solid currentColor}
-  .hero-carousel-arrow{font:700 27px/1 var(--display)}
-  .hero-carousel-dot::before{content:"";width:8px;height:8px;border:1px solid #fff;border-radius:50%}
-  .hero-carousel-dot[aria-current="true"]::before{background:#fff}
+  .hero-carousel-arrow::before{content:"";width:9px;height:9px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+  .hero-carousel-arrow[data-hero-step="-1"]::before{transform:rotate(-135deg)}
+  .hero-carousel-dot::before{content:"";width:8px;height:8px;border:1px solid var(--muted);border-radius:50%}
+  .hero-carousel-dot[aria-current="true"]::before{background:#c71e22;border-color:#c71e22}
 </style>

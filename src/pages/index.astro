@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ControlUnitPhoto from '../components/ControlUnitPhoto.astro';
+import OnSiteCarousel from '../components/HeroCarousel.astro';
 import HeroVideo from '../components/HeroVideo.astro';
 import ProductAnimation from '../components/ProductAnimation.astro';
 import PushRodAnimation from '../components/PushRodAnimation.astro';
@@ -9,15 +11,6 @@ const title = 'Rapido Pro — Push Camera for Sewer Inspection | KG Robotics';
 const description =
   'Rapido Pro Full HD is a push-camera system for sewer inspection from 40 mm to 300 mm. 60 m reel, KG41 camera with automatic up-right sensor position and a portable control unit. Made in Poland.';
 
-const fieldPhotos = [
-  { src: '/images/rapido/07-screen.jpg', alt: 'Control screen showing the pipe interior during a push inspection', portrait: false },
-  { src: '/images/rapido/06-camera-head.jpg', alt: 'KG41 camera head resting on the red push-rod reel', portrait: false },
-  { src: '/images/rapido/09-feeding.jpg', alt: 'Operator holding the camera head at the manhole, reel cart behind', portrait: false },
-  { src: '/images/rapido/10-operator.jpg', alt: 'Operator feeding the red push rod from the reel into the manhole', portrait: false },
-  { src: '/images/rapido/11-watching.jpg', alt: 'Operator watching the inspection on the Rapido Pro screen', portrait: false },
-  { src: '/images/rapido/12-skid.jpg', alt: 'Operator fitting a centering skid on the camera head', portrait: false },
-];
-
 const infographics = [
   { src: '/images/rapido-pro-system-full.jpg', alt: 'Rapido Pro — full system with reel, camera head and blank control monitor' },
   { src: '/images/rapido-pro-system-02.png', alt: 'Rapido Pro — complete mobile push inspection system with battery pack' },
@@ -25,11 +18,13 @@ const infographics = [
   { src: '/images/rapido-pro-system-04.png', alt: 'Rapido Pro — wheeled reel cart with the monitor closed' },
 ];
 
+const fullHdBadge = { src: '/images/full-hd-1080.jpg', alt: 'Full HD 1080', width: 370, height: 370 };
+
 const rangeSpecs = [
   { label: 'Camera', values: ['Axial or Pan Rotate Head', 'Axial or Pan Rotate Head', 'Axial or Pan Rotate Head'] },
   { label: 'Axial head diameter', values: ['40 mm', '40 mm', '40 mm'], sub: true },
   { label: 'Pan Rotate head diameter', values: ['60 mm', '60 mm', '60 mm'], sub: true },
-  { label: 'Image', values: ['Full HD', 'Full HD', 'Full HD'] },
+  { label: 'Image', values: [fullHdBadge, fullHdBadge, fullHdBadge] },
   { label: 'Push rod (cable)', values: ['30 m', '60 m', '90 m'] },
   { label: 'Cable diameter', values: ['9 mm', '11 mm', '12 mm'] },
   { label: 'Bends (with axial head)', values: ['90° from DN75', '90° from DN75', '90° from DN75'] },
@@ -42,7 +37,7 @@ const systemComponents = [
     title: 'Control Unit',
     src: '/images/rapido-control-unit-isolated.png',
     alt: 'Rapido Pro control unit, angled view with touchscreen and keyboard',
-    infographic: true,
+    photo: ControlUnitPhoto,
     desc: 'The control console combines a 10.1″ touchscreen, physical keyboard and on-screen documentation. Record video and stills, export from USB or internal memory, and locate the head with the 512&nbsp;Hz sonde from one field station.',
     href: '#record',
   },
@@ -50,6 +45,7 @@ const systemComponents = [
     title: 'Axial Head',
     src: '/images/rapido-kg41-camera.jpg',
     alt: 'KG41 axial camera head',
+    badge: fullHdBadge,
     desc: 'The KG41 axial head records 1080p Full HD with automatic up-right sensor position. A 105° horizontal view and a 4-LED focused ring light DN40–DN300, with centering skids for typical lateral sizes.',
     href: '#camera',
   },
@@ -57,6 +53,7 @@ const systemComponents = [
     title: 'Pan Rotate Head',
     src: '/images/kg60/01a.jpg',
     alt: 'KG60 pan rotate camera head',
+    badge: fullHdBadge,
     desc: 'The KG60 pan rotate head looks along the pipe, into laterals and back at joints. Full HD on the same push platform as the KG41 when the survey needs more than a straight axial view.',
     href: '#kg60',
   },
@@ -136,7 +133,7 @@ const componentDetails = [
     id: 'kg60',
     flip: true,
     eyebrow: 'Pan Tilt head',
-    title: 'KG60',
+    title: 'KG60 Full HD',
     paragraphs: [
       'The KG60 is a pan and tilt head on the end of the rod. Pan and rotation sit in the head, so the operator looks around the wall, into a joint and into a connecting lateral, not only straight along the pipe. In the axial view the picture stays upright. It records 1080p. A focused 4-LED ring lights the wall, from 40&nbsp;mm laterals to 300&nbsp;mm mains.',
       'A sprung neck sits between the pan tilt head and the rod. It flexes as the KG60 enters a bend, so the camera follows the pipe instead of stopping at the corner. From DN75, centering skids hold the head on axis through a 90° bend. Pan and tilt then look along the branch and back at the joint, and the survey continues into the connecting pipe.',
@@ -255,8 +252,8 @@ const reelLengths = [30, 60, 90];
     <div class="wrap">
       <div class="rapido-intro">
         <div class="rapido-intro-video">
-          <video autoplay muted loop playsinline preload="auto" width="1080" height="1080" aria-label="Rapido Pro product film">
-            <source src="/videos/rapido-pro-revised-film.mp4" type="video/mp4" />
+          <video autoplay muted loop playsinline preload="auto" width="1080" height="1080" poster="/images/rapido-refined-chrome-film.jpg" aria-label="Rapido Pro product film">
+            <source src="/videos/rapido-refined-chrome-film.mp4" type="video/mp4" />
           </video>
         </div>
         <div class="rapido-intro-system pd-info">
@@ -278,7 +275,7 @@ const reelLengths = [30, 60, 90];
       <div class="rapido-preview-block" id="rapido-preview">
         <div class="title-call-block">
         <p class="rapido-intro-features-head rapido-preview-head">
-          <span class="sec-head-name">30 m, 60 m and 90 m <span class="o">REELS</span></span>
+          <span class="sec-head-name" data-pl-parts="BĘBNY|30 m, 60 m i 90 m">30 m, 60 m and 90 m <span class="o">REELS</span></span>
         </p>
         <p class="rapido-preview-lead">
           Three wheeled reel carts on one field platform. Push rod diameters are matched to each length for the networks typically inspected at that range.
@@ -293,12 +290,15 @@ const reelLengths = [30, 60, 90];
           <PushRodAnimation />
         </div>
         </div>
-        <div class="title-call-block">
+        <div class="title-call-block" id="camera-heads">
         <p class="rapido-intro-features-head rapido-preview-head">
-          <span class="sec-head-name">AXIAL SELF LEVELLING AND <span class="o">PAN ROTATE</span> HEAD</span>
+          <span class="sec-head-name">
+            <span data-pl-parts="GŁOWICA OSIOWA Z SAMOPOZIOMOWANIEM I|GŁOWICA OBROTOWO-UCHYLNA|">AXIAL SELF LEVELLING AND <span class="o">PAN ROTATE</span> HEAD</span>
+            <img class="heading-badge" {...fullHdBadge} loading="lazy" />
+          </span>
         </p>
         <p class="rapido-preview-lead">
-          Swap between the KG41 axial head with automatic up-right sensor position and the KG60 pan rotate head when the survey needs more than a straight view.
+          Swap between the KG41 HD axial head with automatic up-right sensor position and the KG60 HD pan and rotate head when the survey needs more than a straight view.
         </p>
         <div class="rapido-preview-heads" aria-label="Axial self-levelling and pan rotate camera heads">
           <figure>
@@ -315,7 +315,7 @@ const reelLengths = [30, 60, 90];
       <div class="rapido-features-panel title-call-block" id="system-features" data-feature-reveal="0" data-feature-step="500">
         <div class="rapido-features-layout">
           <div class="rapido-features-copy">
-            <p class="rapido-intro-features-head"><span class="sec-head-name">RAPIDO <span class="o">SYSTEM</span> FEATURES</span></p>
+            <p class="rapido-intro-features-head"><span class="sec-head-name" data-pl-parts="FUNKCJE|SYSTEMU|RAPIDO">RAPIDO <span class="o">SYSTEM</span> FEATURES</span></p>
             <ul class="rapido-intro-features" aria-live="polite">
               <li class="reveal">
                 <span class="rapido-intro-features-title">30, 60 &amp; 90 m reels</span>
@@ -372,9 +372,11 @@ const reelLengths = [30, 60, 90];
         {
           rangeSpecs.map((spec) => (
             <>
-              <span class:list={['rapido-range-label', { 'rapido-range-label--sub': spec.sub }]}>{spec.label}</span>
+              <span class:list={['rapido-range-label', { 'rapido-range-label--sub': spec.sub, 'rapido-range-label--image': typeof spec.values[0] !== 'string' }]}>{spec.label}</span>
               {spec.values.map((value) => (
-                <span class:list={['rapido-range-value', { 'rapido-range-value--sub': spec.sub }]}>{value}</span>
+                <span class:list={['rapido-range-value', { 'rapido-range-value--sub': spec.sub }]}>
+                  {typeof value === 'string' ? value : <img class="spec-badge" {...value} loading="lazy" />}
+                </span>
               ))}
             </>
           ))
@@ -383,13 +385,22 @@ const reelLengths = [30, 60, 90];
       </div>
       <div id="platform" class="rapido-page-anchor" aria-hidden="true"></div>
       <div class="title-call-block">
-      <p class="rapido-intro-features-head rapido-components-section-head" id="components"><span class="sec-head-name">SYSTEM <span class="o">COMPONENTS</span></span></p>
+      <p class="rapido-intro-features-head rapido-components-section-head" id="components"><span class="sec-head-name" data-pl-parts="ELEMENTY|SYSTEMU">SYSTEM <span class="o">COMPONENTS</span></span></p>
       <div class="system-components-grid">
         {
           systemComponents.map((item) => (
             <article class="system-component-card">
               <figure class="system-component-card-visual">
-                <img class:list={{ 'is-infographic': item.infographic, 'is-compact': item.compactImage }} src={item.src} alt={item.alt} loading="lazy" width="320" height="240" />
+                {item.photo ? (
+                  <item.photo src={item.src} alt={item.alt} />
+                ) : item.badge ? (
+                  <span class="camera-photo">
+                    <img src={item.src} alt={item.alt} loading="lazy" width="1024" height="1024" />
+                    <img class="camera-badge" {...item.badge} loading="lazy" />
+                  </span>
+                ) : (
+                  <img class:list={{ 'is-infographic': item.infographic, 'is-compact': item.compactImage }} src={item.src} alt={item.alt} loading="lazy" width="320" height="240" />
+                )}
               </figure>
               <div class="system-component-card-body">
                 <h3 class="system-component-card-title">{item.title}</h3>
@@ -487,22 +498,14 @@ const reelLengths = [30, 60, 90];
   </section>
 
   <section class="block title-call-block" id="onsite">
-    <div class="wrap">
+    <div class="wrap onsite-layout">
       <div class="sec-head">
         <span class="eyebrow muted">On site</span>
         <h2>One operator, from the surface</h2>
         <p>The reel cart stays at the manhole. Feed the rod, watch the head on the control screen, and record the survey without a second crew.</p>
       </div>
-      <div class="field-gallery">
-        {
-          fieldPhotos.map((item) => (
-            <figure>
-              <img class:list={{ 'is-portrait': item.portrait }} src={item.src} alt={item.alt} width="1024" height="768" loading="lazy" />
-            </figure>
-          ))
-        }
-      </div>
-      <SalesCtas class="sales-ctas--after" />
+      <OnSiteCarousel />
+      <SalesCtas />
     </div>
   </section>
 
@@ -534,3 +537,67 @@ const reelLengths = [30, 60, 90];
   </div>
 
 </BaseLayout>
+
+<style>
+  #camera-heads {
+    scroll-margin-top: 104px;
+  }
+  #camera-heads .sec-head-name {
+    display: flex;
+    align-items: center;
+    gap: .35em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .heading-badge {
+    flex: none;
+    width: clamp(36px, 1.5em, 42px);
+    height: auto;
+    margin-block: -.2em;
+  }
+  .camera-photo {
+    display: block;
+    position: relative;
+    width: 100%;
+    max-width: 220px;
+  }
+  .camera-photo .camera-badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 44px;
+  }
+  .rapido-range-label--image {
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+  }
+  .spec-badge {
+    width: 38px;
+    height: auto;
+    margin: -5px auto;
+  }
+  .onsite-layout {
+    display: grid;
+    gap: 24px;
+  }
+  #onsite .onsite-layout .sec-head {
+    margin-bottom: 0;
+  }
+  @media (min-width: 880px) {
+    .onsite-layout {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+      column-gap: clamp(36px, 5vw, 72px);
+    }
+    .onsite-layout .sec-head {
+      align-self: end;
+    }
+    .onsite-layout :global([data-hero-carousel]) {
+      grid-column: 2;
+      grid-row: 1 / 3;
+    }
+    .onsite-layout :global(.sales-ctas) {
+      align-self: start;
+    }
+  }
+</style>
