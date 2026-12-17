@@ -1,0 +1,37 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+}
+const { eyebrow, title } = Astro.props;
+---
+
+<div class="camera-heading">
+  <span class="eyebrow muted">{eyebrow}</span>
+  <h2>
+    <span>{title}</span>
+    <img src="/images/full-hd-1080.jpg" width="370" height="370" alt="1080p" loading="lazy" />
+  </h2>
+</div>
+
+<style>
+  .camera-heading { margin-bottom: 16px; }
+  .camera-heading .eyebrow { overflow-wrap: anywhere; text-wrap: balance; }
+  .camera-heading h2 {
+    display: flex;
+    align-items: center;
+    gap: clamp(8px, .35em, 14px);
+    margin-bottom: 0;
+  }
+  .camera-heading img {
+    flex: none;
+    width: clamp(42px, 1.55em, 62px);
+    height: auto;
+    /* The square artwork includes white space above and below the badge. */
+    margin-block: -.24em;
+  }
+  @media (max-width: 520px) {
+    .camera-heading .eyebrow { font-size: 13px; letter-spacing: .16em; }
+    .camera-heading h2 { font-size: clamp(22px, 6.6vw, 26px); margin-top: 6px; }
+  }
+</style>

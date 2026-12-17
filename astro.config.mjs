@@ -63,6 +63,7 @@ export default defineConfig({
     allowedHosts: true,
   },
   redirects: {
+    '/product/rapido-pro': '/product/rapido/',
     '/product/sewerlight-600': '/',
     '/product/sewerlight-1200': '/',
   },

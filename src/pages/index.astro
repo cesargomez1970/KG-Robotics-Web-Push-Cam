@@ -1,21 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ControlUnitPhoto from '../components/ControlUnitPhoto.astro';
+import CameraHeading from '../components/CameraHeading.astro';
 import OnSiteCarousel from '../components/HeroCarousel.astro';
 import HeroVideo from '../components/HeroVideo.astro';
 import ProductAnimation from '../components/ProductAnimation.astro';
 import PushRodAnimation from '../components/PushRodAnimation.astro';
 import SalesCtas from '../components/SalesCtas.astro';
 
-const title = 'Rapido Pro — Push Camera for Sewer Inspection | KG Robotics';
+const title = 'RAPIDO — Push Camera for Sewer Inspection | KG Robotics';
 const description =
-  'Rapido Pro Full HD is a push-camera system for sewer inspection from 40 mm to 300 mm. 60 m reel, KG41 camera with automatic up-right sensor position and a portable control unit. Made in Poland.';
+  'RAPIDO Full HD is a push-camera system for sewer inspection from 40 mm to 300 mm. 60 m reel, KG41 camera with automatic up-right sensor position and a portable control unit. Made in Poland.';
 
 const infographics = [
-  { src: '/images/rapido-pro-system-full.jpg', alt: 'Rapido Pro — full system with reel, camera head and blank control monitor' },
-  { src: '/images/rapido-pro-system-02.png', alt: 'Rapido Pro — complete mobile push inspection system with battery pack' },
-  { src: '/images/rapido-pro-system-03.png', alt: 'Rapido Pro — control case, screen and keyboard' },
-  { src: '/images/rapido-pro-system-04.png', alt: 'Rapido Pro — wheeled reel cart with the monitor closed' },
+  { src: '/images/rapido-system-full.jpg', alt: 'RAPIDO — full system with reel, camera head and blank control monitor' },
+  { src: '/images/rapido-system-02.png', alt: 'RAPIDO — complete mobile push inspection system with battery pack' },
+  { src: '/images/rapido-system-03.png', alt: 'RAPIDO — control case, screen and keyboard', photo: ControlUnitPhoto },
+  { src: '/images/rapido-system-04.png', alt: 'RAPIDO — wheeled reel cart with the monitor closed' },
 ];
 
 const fullHdBadge = { src: '/images/full-hd-1080.jpg', alt: 'Full HD 1080', width: 370, height: 370 };
@@ -36,7 +37,7 @@ const systemComponents = [
   {
     title: 'Control Unit',
     src: '/images/rapido-control-unit-isolated.png',
-    alt: 'Rapido Pro control unit, angled view with touchscreen and keyboard',
+    alt: 'RAPIDO control unit, angled view with touchscreen and keyboard',
     photo: ControlUnitPhoto,
     desc: 'The control console combines a 10.1″ touchscreen, physical keyboard and on-screen documentation. Record video and stills, export from USB or internal memory, and locate the head with the 512&nbsp;Hz sonde from one field station.',
     href: '#record',
@@ -51,11 +52,11 @@ const systemComponents = [
   },
   {
     title: 'Pan Rotate Head',
-    src: '/images/kg60/01a.jpg',
-    alt: 'KG60 pan rotate camera head',
+    src: '/images/kgp77/01a.jpg',
+    alt: 'KGP77 pan rotate camera head',
     badge: fullHdBadge,
-    desc: 'The KG60 pan rotate head looks along the pipe, into laterals and back at joints. Full HD on the same push platform as the KG41 when the survey needs more than a straight axial view.',
-    href: '#kg60',
+    desc: 'The KGP77 pan rotate head looks along the pipe, into laterals and back at joints. Full HD on the same push platform as the KG41 when the survey needs more than a straight axial view.',
+    href: '#kgp77',
   },
   {
     title: 'Reels',
@@ -75,7 +76,7 @@ const systemComponents = [
   {
     title: 'Battery Pack',
     src: '/images/rapido-battery-pack-unlabelled.png',
-    alt: 'Battery pack for the Rapido Pro control unit',
+    alt: 'Battery pack for the RAPIDO control unit',
     infographic: true,
     compactImage: true,
     desc: 'A battery pack clips to the control unit for surveys without a mains socket at the manhole. The same console runs from a mains adapter when power is available on site.',
@@ -130,13 +131,13 @@ const componentDetails = [
     interval: 5000,
   },
   {
-    id: 'kg60',
+    id: 'kgp77',
     flip: true,
     eyebrow: 'Pan Tilt head',
-    title: 'KG60 Full HD',
+    title: 'KGP77 Full HD',
     paragraphs: [
-      'The KG60 is a pan and tilt head on the end of the rod. Pan and rotation sit in the head, so the operator looks around the wall, into a joint and into a connecting lateral, not only straight along the pipe. In the axial view the picture stays upright. It records 1080p. A focused 4-LED ring lights the wall, from 40&nbsp;mm laterals to 300&nbsp;mm mains.',
-      'A sprung neck sits between the pan tilt head and the rod. It flexes as the KG60 enters a bend, so the camera follows the pipe instead of stopping at the corner. From DN75, centering skids hold the head on axis through a 90° bend. Pan and tilt then look along the branch and back at the joint, and the survey continues into the connecting pipe.',
+      'The KGP77 is a pan and tilt head on the end of the rod. Pan and rotation sit in the head, so the operator looks around the wall, into a joint and into a connecting lateral, not only straight along the pipe. In the axial view the picture stays upright. It records 1080p. A focused 4-LED ring lights the wall, from 40&nbsp;mm laterals to 300&nbsp;mm mains.',
+      'A sprung neck sits between the pan tilt head and the rod. It flexes as the KGP77 enters a bend, so the camera follows the pipe instead of stopping at the corner. From DN75, centering skids hold the head on axis through a 90° bend. Pan and tilt then look along the branch and back at the joint, and the survey continues into the connecting pipe.',
       'Two centering adapters hold the pan tilt head in the middle of the pipe. Every system is supplied with a 75&nbsp;mm adapter and a 150&nbsp;mm adapter, so a rotation sees the wall evenly and the head stays on axis in those diameters.',
     ],
     specs: [
@@ -153,16 +154,16 @@ const componentDetails = [
     ],
     animations: [
       {
-        src: '/videos/kg60-pan-and-tilt.mp4',
-        poster: '/images/kg60/kg60-pan-and-tilt-poster.jpg',
-        label: 'KG60 pan and tilt',
+        src: '/videos/kgp77-pan-and-tilt.mp4',
+        poster: '/images/kgp77/kgp77-pan-and-tilt-poster.jpg',
+        label: 'KGP77 pan and tilt',
         width: 1080,
         height: 1080,
       },
       {
-        src: '/videos/kg60-centering-adapter.mp4',
-        poster: '/images/kg60/kg60-centering-adapter-poster.jpg',
-        label: 'KG60 centering adapter',
+        src: '/videos/kgp77-centering-adapter.mp4',
+        poster: '/images/kgp77/kgp77-centering-adapter-poster.jpg',
+        label: 'KGP77 centering adapter',
         width: 1358,
         height: 1112,
       },
@@ -225,7 +226,7 @@ const componentDetails = [
       { k: 'Mains', v: 'Adapter, when power is on site' },
     ],
     images: [
-      { src: '/images/rapido-pro-system-02.png', alt: 'Rapido Pro — mobile system with a battery pack on the control unit' },
+      { src: '/images/rapido-system-02.png', alt: 'RAPIDO — mobile system with a battery pack on the control unit' },
     ],
     infographic: true,
   },
@@ -252,7 +253,7 @@ const reelLengths = [30, 60, 90];
     <div class="wrap">
       <div class="rapido-intro">
         <div class="rapido-intro-video">
-          <video autoplay muted loop playsinline preload="auto" width="1080" height="1080" poster="/images/rapido-refined-chrome-film.jpg" aria-label="Rapido Pro product film">
+          <video autoplay muted loop playsinline preload="auto" width="1080" height="1080" poster="/images/rapido-refined-chrome-film.jpg" aria-label="RAPIDO system overview">
             <source src="/videos/rapido-refined-chrome-film.mp4" type="video/mp4" />
           </video>
         </div>
@@ -298,7 +299,7 @@ const reelLengths = [30, 60, 90];
           </span>
         </p>
         <p class="rapido-preview-lead">
-          Swap between the KG41 HD axial head with automatic up-right sensor position and the KG60 HD pan and rotate head when the survey needs more than a straight view.
+          Swap between the KG41 HD axial head with automatic up-right sensor position and the KGP77 HD pan and rotate head when the survey needs more than a straight view.
         </p>
         <div class="rapido-preview-heads" aria-label="Axial self-levelling and pan rotate camera heads">
           <figure>
@@ -306,7 +307,7 @@ const reelLengths = [30, 60, 90];
             <figcaption>Axial self levelling</figcaption>
           </figure>
           <figure>
-            <img src="/images/rapido-preview/kg60-comparison.png" alt="KG60 pan rotate camera head" width="735" height="420" loading="lazy" />
+            <img src="/images/rapido-preview/kgp77-comparison.png" alt="KGP77 pan rotate camera head" width="735" height="420" loading="lazy" />
             <figcaption>Pan rotate head</figcaption>
           </figure>
         </div>
@@ -323,7 +324,7 @@ const reelLengths = [30, 60, 90];
               </li>
               <li>
                 <span class="rapido-intro-features-title">Interchangeable camera heads · Axial and Pan Tilt</span>
-                <span class="rapido-intro-features-detail">KG41 Full HD keeps the axial picture upright; KG60 is a pan tilt head to look into laterals, joints and connections.</span>
+                <span class="rapido-intro-features-detail">KG41 Full HD keeps the axial picture upright. KGP77 Full HD pans and tilts to look into laterals, joints and connections.</span>
               </li>
               <li>
                 <span class="rapido-intro-features-title">Full HD</span>
@@ -424,8 +425,14 @@ const reelLengths = [30, 60, 90];
         componentDetails.map((section) => {
           const copy = (
             <div class="camera-feature-copy">
-              <span class="eyebrow muted">{section.eyebrow}</span>
-              <h2 set:html={section.title} />
+              {section.id === 'camera' || section.id === 'kgp77' ? (
+                <CameraHeading eyebrow={section.eyebrow} title={section.title} />
+              ) : (
+                <>
+                  <span class="eyebrow muted">{section.eyebrow}</span>
+                  <h2 set:html={section.title} />
+                </>
+              )}
               {section.paragraphs.map((paragraph) => (
                 <p set:html={paragraph} />
               ))}
@@ -450,20 +457,21 @@ const reelLengths = [30, 60, 90];
             >
               {section.animations ? (
                 <div class="camera-feature-visual-stack">
-                  {section.animations.map((animation) => <ProductAnimation {...animation} />)}
+                  {section.animations.map((animation) => <ProductAnimation {...animation} loading="eager" />)}
                 </div>
               ) : section.images.length > 1 ? (
                 <div class="pd-carousel pd-carousel--infographic" data-interval={section.interval ?? 4000}>
-                  {section.images.map((img, index) => (
-                    <img
+                  {section.images.map((img, index) => {
+                    const Slide = img.photo ?? 'img';
+                    return <Slide
                       class:list={['pd-carousel-slide', { active: index === 0 }, { 'is-infographic': section.infographic }]}
                       src={img.src}
                       alt={img.alt}
                       width={img.width ?? 1024}
                       height={img.height ?? 1024}
                       loading={index === 0 ? 'eager' : 'lazy'}
-                    />
-                  ))}
+                    />;
+                  })}
                 </div>
               ) : (
                 <img

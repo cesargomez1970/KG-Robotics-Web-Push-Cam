@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
+import PortalLinks from '../components/PortalLinks.astro';
 
 interface Props {
   title: string;
@@ -41,7 +42,7 @@ const { title, description, activeFam = null, partnerPortal = false } = Astro.pr
       <li class={activeFam === 'push' ? 'has active' : 'has'} data-fam="push"><a href="/#hero">RAPIDO CAMERA SYSTEM<span class="bar"></span></a><div class="dropdown"><a href="/#system-features">System Features</a><a href="/#characteristics">Technical Specifications</a><a href="/#components">Components</a></div></li>
       <li><a href="/distributors">Sales Network</a></li>
       <li class={activeFam === 'contact' ? 'active' : undefined}><a href="/contact">Contact</a></li>
-      <li class:list={['menu-partner', { active: activeFam === 'partner' }]}><a href="/partner-portal">Partner Login</a></li>
+      <li class="menu-partner"><PortalLinks active={partnerPortal} /></li>
       <li class={activeFam === 'about' ? 'has active' : 'has'} data-fam="about"><a href="/about">About Us<span class="bar"></span></a><div class="dropdown"><a href="/who-we-are">Who we are</a><a href="/history">History</a></div></li>
     </ul>
     <button class="burger" id="burger" aria-label="Menu" aria-controls="menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -55,17 +56,17 @@ const { title, description, activeFam = null, partnerPortal = false } = Astro.pr
     <div class="foot-grid">
       <div>
         <Logo />
-        <p class="fdesc">Rapido Pro Full HD push-camera systems for sewer inspection. Engineered and manufactured in Poland.</p>
+        <p class="fdesc">RAPIDO Full HD push-camera systems for sewer inspection. Engineered and manufactured in Poland.</p>
       </div>
       <div><h4>Product</h4><ul>
-        <li><a href="/#system">Rapido Pro</a></li>
+        <li><a href="/#system">RAPIDO</a></li>
       </ul></div>
       <div><h4>Company</h4><ul>
         <li><a href="/about">About Us</a></li>
         <li><a href="/ip">Intellectual Property</a></li>
         <li><a href="/distributors">Sales Network</a></li>
         <li><a href="/contact">Contact</a></li>
-        <li><a href="/partner-portal">Partner Login</a></li>
+        <li><PortalLinks footer active={partnerPortal} /></li>
       </ul></div>
       <div><h4>Contact</h4><ul>
         <li><a href="tel:+48665004022">+48 665 004 022</a></li>

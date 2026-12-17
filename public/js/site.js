@@ -1,4 +1,6 @@
 var header=document.querySelector('header.site');
+  // Keep bookmarks to the earlier camera section working.
+  if (location.hash === '#kg60' && document.getElementById('kgp77')) location.replace('#kgp77');
   addEventListener('scroll',function(){header.classList.toggle('scrolled',scrollY>10)});
   var menu=document.getElementById('menu'), burger=document.getElementById('burger');
   function showMenu(open) {
@@ -112,7 +114,7 @@ var header=document.querySelector('header.site');
         if (!parts.has(heading)) parts.set(heading, heading.dataset.plParts.split('|'));
         polish = parts.get(heading).shift();
       }
-      texts.push({node, value, polish});
+      texts.push({node, value, polish, translationKey: parent.dataset.i18nKey || value});
     }
 
     const names = ['placeholder', 'aria-label', 'title', 'alt', 'data-form-message',
@@ -132,8 +134,8 @@ var header=document.querySelector('header.site');
       const translate = value => lookup(value) ?? value;
       document.documentElement.lang = language;
       document.title = translate(originalTitle);
-      texts.forEach(({node, value, polish}) => {
-        const translation = language === 'pl' && polish !== undefined ? polish : lookup(value);
+      texts.forEach(({node, value, polish, translationKey}) => {
+        const translation = language === 'pl' && polish !== undefined ? polish : lookup(translationKey);
         node.nodeValue = translation == null ? value : value.replace(value.trim(), () => translation);
       });
       attributes.forEach(({element, name, value}) => element.setAttribute(name, translate(value)));
@@ -152,6 +154,8 @@ var header=document.querySelector('header.site');
         destination.searchParams.set('lang', language);
         link.href = destination.href;
       });
+      const logout = document.querySelector('form[data-logout]');
+      if (logout) logout.action = '/__review/logout?lang=' + language;
       document.dispatchEvent(new Event('kg:language'));
     }
 

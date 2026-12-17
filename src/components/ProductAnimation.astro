@@ -5,11 +5,12 @@ interface Props {
   label: string;
   width: number;
   height: number;
+  loading?: 'lazy' | 'eager';
   transparentCue?: boolean;
   endFrame?: string;
 }
 
-const { src, poster, label, width, height, transparentCue = false, endFrame } = Astro.props;
+const { src, poster, label, width, height, loading = 'lazy', transparentCue = false, endFrame } = Astro.props;
 ---
 
 <button
@@ -22,7 +23,7 @@ const { src, poster, label, width, height, transparentCue = false, endFrame } = 
   style={`--animation-ratio: ${width} / ${height}`}
 >
   <span class="animation-preview__frame" aria-hidden="true">
-    <img src={poster} alt="" width={width} height={height} loading="lazy" />
+    <img class="animation-preview__poster" src={poster} alt="" width={width} height={height} loading={loading} />
     <video src={src} width={width} height={height} muted playsinline loop={!endFrame} preload="none"></video>
     {endFrame && (
       <img class="animation-preview__end-frame" src={endFrame} alt="" width={width} height={height} loading="lazy" />
@@ -47,11 +48,20 @@ const { src, poster, label, width, height, transparentCue = false, endFrame } = 
   (() => {
     const button = document.currentScript.previousElementSibling;
     const video = button.querySelector('video');
+    const poster = button.querySelector('.animation-preview__poster');
     const endFrame = button.querySelector('.animation-preview__end-frame');
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     let active = false;
     let fromHover = false;
     let playbackRequest = 0;
+
+    // If the still cannot load, show the paused video itself without autoplay.
+    function showFirstFrame() {
+      button.dataset.posterFailed = '';
+      if (!active && !video.readyState) video.preload = 'auto';
+    }
+    if (poster.complete && !poster.naturalWidth) showFirstFrame();
+    else poster.addEventListener('error', showFirstFrame, { once: true });
 
     function syncLabel() {
       const {playLabel, pauseLabel, completeLabel} = button.dataset;
@@ -64,6 +74,7 @@ const { src, poster, label, width, height, transparentCue = false, endFrame } = 
       active = false;
       fromHover = false;
       video.pause();
+      if (button.hasAttribute('data-poster-failed') && video.readyState) video.currentTime = 0;
       delete button.dataset.active;
       delete button.dataset.playing;
       syncLabel();
@@ -140,7 +151,15 @@ const { src, poster, label, width, height, transparentCue = false, endFrame } = 
     aspect-ratio: var(--animation-ratio);
   }
 
-  .animation-preview__frame img,
+  .animation-preview__poster {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--animation-ratio);
+    pointer-events: none;
+  }
+
+  .animation-preview__end-frame,
   .animation-preview__frame video {
     position: absolute;
     inset: 0;
@@ -162,6 +181,7 @@ const { src, poster, label, width, height, transparentCue = false, endFrame } = 
     opacity: 0;
   }
 
+  .animation-preview[data-poster-failed] video,
   .animation-preview[data-playing] video,
   .animation-preview[data-end-frame-visible] .animation-preview__end-frame {
     opacity: 1;

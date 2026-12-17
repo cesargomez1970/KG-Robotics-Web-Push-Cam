@@ -54,8 +54,6 @@
   .dropdown a{display:flex;align-items:center;gap:12px;padding:6px 22px;color:#c9ccd1;font-size:16px;font-weight:400;transition:.18s;cursor:pointer}
   .menu .dropdown a{font-family:var(--display)}
   .menu>li.menu-partner{align-self:center;margin-left:8px}
-  .menu>li.menu-partner>a{height:auto;padding:9px 16px;border:2px solid var(--ink-2);background:#fff;color:var(--ink)}
-  .menu>li.menu-partner>a:hover,.menu>li.menu-partner.active>a{color:var(--ink);border-color:var(--accent);background:#fff}
   .dropdown a.ov{color:#fff;font-family:var(--display);font-weight:700;letter-spacing:.02em;text-transform:uppercase;font-size:17px;padding-bottom:9px;margin-bottom:5px;border-bottom:1px solid #2c2f37}
   .dropdown a:hover{background:var(--ink-2);color:#fff;padding-left:26px}
   .dropdown-mega{min-width:min(720px,calc(100vw - 40px));padding:14px 0 16px}
@@ -72,13 +70,15 @@
   .dropdown-note{padding:8px 20px 0;font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#8b8f97}
   .burger{display:none;flex:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px}
   @media (min-width:1025px){
+    .menu{flex-shrink:0}
     .menu>li:last-child .dropdown{left:auto;right:0}
   }
   @media (min-width:1025px) and (max-width:1180px){
-    .menu>li>a,.menu>li.menu-partner>a{font-size:15px;padding-inline:8px}
+    .menu>li>a{font-size:15px;padding-inline:8px}
   }
   @media (min-width:1025px) and (max-width:1100px){
-    .menu>li>a,.menu>li.menu-partner>a{font-size:14px;padding-inline:6px}
+    .wrap.nav{gap:14px;padding-inline:18px}
+    .menu>li>a{font-size:14px;padding-inline:6px}
   }
   .burger span{width:26px;height:2px;background:var(--ink);transition:.3s}
 
@@ -341,7 +341,7 @@
   .section-links a:hover{border-color:var(--accent);box-shadow:0 14px 30px -22px rgba(37,99,235,.9);transform:translateY(-2px)}
   .section-links span{display:block;font-family:var(--display);font-weight:700;font-size:clamp(18px,1.5vw,22px);letter-spacing:-.01em;line-height:1.15}
   .section-links small{display:block;margin-top:6px;font-family:var(--body);font-weight:500;font-size:14px;line-height:1.35;color:#3a3d44;letter-spacing:0}
-  #platform,#record,#camera,#kg60,#push-cable,#power,#centering,#onsite{scroll-margin-top:104px}
+  #platform,#record,#camera,#kgp77,#push-cable,#power,#centering,#onsite{scroll-margin-top:104px}
   .cipp-led-intro{margin-top:36px;padding-top:32px;border-top:1px solid var(--line)}
   .cipp-led-intro h2{font-size:clamp(26px,3.2vw,38px);font-weight:700;margin-bottom:16px}
   .cipp-led-intro p{color:var(--muted);font-size:17px;line-height:1.65;margin-top:0}
@@ -743,8 +743,6 @@
     .menu>li:not(.menu-partner)>a{white-space:normal}
     .menu>li>a .bar{display:none}
     .menu>li.menu-partner{margin:14px 22px 8px;border-bottom:none;align-self:stretch}
-    .menu>li.menu-partner>a{justify-content:center;border:2px solid #5c6169;background:#1a1b1f;color:#fff;font-size:18px;box-shadow:none}
-    .menu>li.menu-partner>a:hover,.menu>li.menu-partner.active>a{border-color:var(--accent);background:#23252b;color:#fff}
     .dropdown{position:static;min-width:0;opacity:1;visibility:inherit;transform:none;box-shadow:none;border-top:none;background:#0f1013;padding:0 0 8px;display:none}
     .menu>li.mopen .dropdown{display:block}
     .dropdown-mega{min-width:0;padding:0}
@@ -785,7 +783,7 @@
   /* Mouse-enter attention: scale nudge on that block’s title only (not nav, not click) */
   .title-call-block .sec-head-name,
   .title-call-block .sec-head > h2,
-  .title-call-block .camera-feature-copy > h2{
+  .title-call-block .camera-feature-copy > :is(h2,.camera-heading){
     width:fit-content;
     max-width:100%;
     transform:scale(1);
@@ -794,7 +792,7 @@
   }
   .title-call-block.is-title-call .sec-head-name,
   .title-call-block.is-title-call .sec-head > h2,
-  .title-call-block.is-title-call .camera-feature-copy > h2{
+  .title-call-block.is-title-call .camera-feature-copy > :is(h2,.camera-heading){
     animation:title-call-nudge 2.4s ease-in-out infinite;
   }
   @keyframes title-call-nudge{
@@ -804,5 +802,5 @@
   @media (prefers-reduced-motion:reduce){
     .title-call-block.is-title-call .sec-head-name,
     .title-call-block.is-title-call .sec-head > h2,
-    .title-call-block.is-title-call .camera-feature-copy > h2{animation:none}
+    .title-call-block.is-title-call .camera-feature-copy > :is(h2,.camera-heading){animation:none}
   }

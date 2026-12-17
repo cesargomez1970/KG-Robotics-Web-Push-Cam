@@ -10,45 +10,53 @@ const sections = [
     id: 'price-list',
     title: 'Price List',
     icon: '€',
-    description: 'Current prices and product codes for RAPIDO components and accessories.',
-    docs: [{
-      title: 'KG Robotics Price List',
-      summary: 'RAPIDO components and accessories · Prices in EUR · 2 pages',
-      href: '/documents/prices/kg-robotics-price-list.pdf',
-      filename: 'KG Robotics - Price List.pdf',
-      tag: 'PDF · ENGLISH · 5.3 MB',
-      cover: null,
-    }],
+    description: 'Prices for the complete RAPIDO system and individual components and accessories.',
+    docs: [
+      {
+        title: 'RAPIDO - Complete system quotation',
+        href: '/documents/prices/rapido-complete-system.pdf',
+        filename: 'RAPIDO - Complete system quotation.pdf',
+        tag: 'PDF · ENGLISH · 0.6 MB',
+        cover: null,
+      },
+      {
+        title: 'RAPIDO — Components and accessories',
+        href: '/documents/prices/rapido-components-accessories.pdf',
+        filename: 'PriceList_elementsRapido.pdf',
+        tag: 'PDF · ENGLISH · 1.5 MB',
+        cover: null,
+      },
+    ],
   },
   {
     id: 'manuals',
     title: 'Manuals',
     icon: '▤',
-    description: 'Rapido Pro+ instruction manuals in English, German and French.',
+    description: 'RAPIDO instruction manuals in English, German and French.',
     docs: [
       {
-        title: 'Rapido Pro+ — English',
+        title: 'RAPIDO — English',
         summary: 'Instruction manual · 31 pages',
-        href: '/documents/manuals/rapido-pro-plus-instruction-manual-en-white-edition-revised.pdf',
-        filename: 'Rapido Pro+ - Manual - English.pdf',
+        href: '/documents/manuals/rapido-manual-en.pdf',
+        filename: 'RAPIDO - Manual - English.pdf',
         tag: 'PDF · 7.9 MB',
-        cover: '/documents/manuals/rapido-pro-plus-en-cover.png',
+        cover: '/documents/manuals/rapido-en-cover.png',
       },
       {
-        title: 'Rapido Pro+ — German',
+        title: 'RAPIDO — German',
         summary: 'Instruction manual · 32 pages',
-        href: '/documents/manuals/rapido-pro-plus-manual-de.pdf',
-        filename: 'Rapido Pro+ - Manual - German.pdf',
+        href: '/documents/manuals/rapido-manual-de.pdf',
+        filename: 'RAPIDO - Manual - German.pdf',
         tag: 'PDF · 10.1 MB',
-        cover: '/documents/manuals/rapido-pro-plus-de-cover.png',
+        cover: '/documents/manuals/rapido-de-cover.png',
       },
       {
-        title: 'Rapido Pro+ — French',
+        title: 'RAPIDO — French',
         summary: 'Instruction manual · 32 pages',
-        href: '/documents/manuals/rapido-pro-plus-manual-fr.pdf',
-        filename: 'Rapido Pro+ - Manual - French.pdf',
+        href: '/documents/manuals/rapido-manual-fr.pdf',
+        filename: 'RAPIDO - Manual - French.pdf',
         tag: 'PDF · 10.2 MB',
-        cover: '/documents/manuals/rapido-pro-plus-fr-cover.png',
+        cover: '/documents/manuals/rapido-fr-cover.png',
       },
     ],
   },
@@ -79,7 +87,9 @@ const sections = [
         <section class="partner-dashboard" data-dashboard aria-live="polite">
           <div class="dashboard-top">
             <div><p class="portal-card-label"><span></span> Distributor workspace</p><h2 tabindex="-1">Welcome back, partner.</h2></div>
-            <a class="portal-signout" href="/__review/account">Account</a>
+            <form method="post" action="/__review/logout" data-logout>
+              <button type="submit" class="portal-signout">Log out</button>
+            </form>
           </div>
           <div data-resource-overview>
             <p class="dashboard-copy">Select a resource centre to browse partner documents.</p>
@@ -119,7 +129,7 @@ const sections = [
                       <div class="document-info">
                         <span class="document-tag">{doc.tag}</span>
                         <h4>{doc.title}</h4>
-                        <p>{doc.summary}</p>
+                        {doc.summary && <p>{doc.summary}</p>}
                       </div>
                       <div class="document-actions">
                         <a href={doc.href} target="_blank" rel="noopener" aria-label={`Open ${doc.title} in a new tab`} data-i18n-action="open" data-document-title={doc.title}><span>Open</span> ↗</a>
@@ -133,7 +143,7 @@ const sections = [
           ))}
         </section>
       ) : (
-        <a class="btn btn-accent" data-partner-login href="https://kg-robotics-review.hubcontrol-panatec.workers.dev/partner-portal/">Partner Login</a>
+        <a class="btn btn-accent" data-partner-login href="https://kg-robotics-review.hubcontrol-panatec.workers.dev/partner-portal/">Log in</a>
       )}
     </div>
   </section>
@@ -160,6 +170,9 @@ const sections = [
       }
 
       window.addEventListener('hashchange', showResource);
+      window.addEventListener('pageshow', event => {
+        if (event.persisted) location.reload();
+      });
       if (location.hash) showResource();
     }
   </script>
