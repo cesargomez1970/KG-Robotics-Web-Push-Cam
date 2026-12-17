@@ -1,6 +1,6 @@
 # KG Robotics Web (Astro)
 
-Push-camera site for **Rapido Pro** / **Rapido** family (30, 60, 90 m).
+Push-camera site for the **RAPIDO** family (30, 60, 90 m).
 
 ## Local development
 

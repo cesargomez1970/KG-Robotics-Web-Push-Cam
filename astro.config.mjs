@@ -1,17 +1,23 @@
 // @ts-check
-import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { cp, readdir, readFile, writeFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 
-const pagesBase = '/KG-Robotics-Web-ASTRO';
+const pagesBase = '/KG-Robotics-Web-Push-Cam';
+const pagesPathPrefix = pagesBase.slice(1);
 const publishToGitHubPages = process.env.GITHUB_PAGES === 'true';
+const privateReview = process.env.KG_PRIVATE_REVIEW === 'true';
+if (privateReview && publishToGitHubPages) throw new Error('Partner documents require the authenticated Worker.');
 
 function prefixPublicUrls() {
   return {
     name: 'prefix-public-urls',
     hooks: {
       'astro:build:done': async ({ dir }) => {
+        if (privateReview) {
+          await cp(new URL('./private/documents/', import.meta.url), new URL('documents/', dir), { recursive: true });
+        }
         if (!publishToGitHubPages) return;
         await prefixTree(fileURLToPath(dir));
       },
@@ -36,14 +42,15 @@ async function prefixTree(directory) {
 
 function prefixRootUrls(text) {
   return text
-    .replace(/(href|src|content|poster|srcset)(=["'])\/(?!\/|KG-Robotics-Web-ASTRO\/)/g, `$1$2${pagesBase}/`)
+    .replace(new RegExp(`(href|src|content|poster|srcset)(=["'])\\/(?!\\/|${pagesPathPrefix}\\/)`, 'g'), `$1$2${pagesBase}/`)
     .replace(/, \/(images|assets)\//g, `, ${pagesBase}/$1/`)
-    .replace(/url\((["']?)\/(?!\/|KG-Robotics-Web-ASTRO\/)/g, `url($1${pagesBase}/`)
-    .replace(/url=\/(?!\/|KG-Robotics-Web-ASTRO\/)/g, `url=${pagesBase}/`);
+    .replace(new RegExp(`url\\((["']?)\\/(?!\\/|${pagesPathPrefix}\\/)`, 'g'), `url($1${pagesBase}/`)
+    .replace(new RegExp(`url=\\/(?!\\/|${pagesPathPrefix}\\/)`, 'g'), `url=${pagesBase}/`);
 }
 
 // https://astro.build/config
 export default defineConfig({
+  outDir: privateReview ? './dist-private' : './dist',
   site: 'https://cesargomez1970.github.io',
   base: publishToGitHubPages ? pagesBase : '/',
   integrations: [prefixPublicUrls()],
@@ -56,6 +63,7 @@ export default defineConfig({
     allowedHosts: true,
   },
   redirects: {
+    '/product/rapido-pro': '/product/rapido/',
     '/product/sewerlight-600': '/',
     '/product/sewerlight-1200': '/',
   },

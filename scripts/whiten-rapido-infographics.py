@@ -9,16 +9,16 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1] / "public" / "images"
 
 FILES = [
-    "rapido-pro-system-01.png",
-    "rapido-pro-system-02.png",
-    "rapido-pro-system-03.png",
-    "rapido-pro-system-04.png",
-    "rapido-pro.png",
+    "rapido-system-01.png",
+    "rapido-system-02.png",
+    "rapido-system-03.png",
+    "rapido-system-04.png",
+    "rapido.png",
     "hero-overlay-rapido.png",
-    "rapido-pro-hero-cutout.png",
-    "rapido-pro-hero-front.png",
-    "rapido-pro-hero-rear.png",
-    "rapido-pro-hero-system.png",
+    "rapido-hero-cutout.png",
+    "rapido-hero-front.png",
+    "rapido-hero-rear.png",
+    "rapido-hero-system.png",
 ]
 
 THRESHOLD = 232

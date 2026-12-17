@@ -1,14 +1,29 @@
 var header=document.querySelector('header.site');
+  // Keep bookmarks to the earlier camera section working.
+  if (location.hash === '#kg60' && document.getElementById('kgp77')) location.replace('#kgp77');
   addEventListener('scroll',function(){header.classList.toggle('scrolled',scrollY>10)});
   var menu=document.getElementById('menu'), burger=document.getElementById('burger');
-  burger.addEventListener('click',function(){menu.classList.toggle('open')});
+  function showMenu(open) {
+    menu.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', String(open));
+  }
+  burger.addEventListener('click', () => showMenu(!menu.classList.contains('open')));
+  menu.addEventListener('click', event => {
+    if (event.target.closest('a')) showMenu(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.classList.contains('open')) {
+      showMenu(false);
+      burger.focus();
+    }
+  });
 
   
 
   // mobile dropdown toggle on family parent
   document.querySelectorAll('.menu>li.has>a').forEach(function(a){
     a.addEventListener('click',function(e){
-      if(window.innerWidth<=860){
+      if(getComputedStyle(burger).display !== 'none'){
         var li=a.parentElement;
         if(!li.classList.contains('mopen')){ e.stopImmediatePropagation(); e.preventDefault(); li.classList.add('mopen'); }
       }
@@ -18,7 +33,7 @@ var header=document.querySelector('header.site');
   // mobile nested groups inside mega menu
   document.querySelectorAll('.dropdown-group.has-sub>.dropdown-group-hd').forEach(function(a){
     a.addEventListener('click',function(e){
-      if(window.innerWidth<=860){
+      if(getComputedStyle(burger).display !== 'none'){
         var group=a.parentElement;
         if(!group.classList.contains('gopen')){ e.stopImmediatePropagation(); e.preventDefault(); group.classList.add('gopen'); }
       }
@@ -76,131 +91,109 @@ var header=document.querySelector('header.site');
     },ms);
   });
 
-  (function(){
-    var root=document.getElementById('config-diagram');
-    if(!root) return;
-    var svg=root.querySelector('.config-diagram__svg');
-    var paths=root.querySelector('.config-diagram__paths');
-    function imgBox(el,box){
-      var t=el.querySelector('img')||el;
-      var r=t.getBoundingClientRect();
-      return {
-        left:r.left-box.left,
-        right:r.right-box.left,
-        top:r.top-box.top,
-        bottom:r.bottom-box.top,
-        midY:r.top+r.height/2-box.top,
-      };
+  // Page and partner UI use the same language preference as the sign-in form.
+  (function () {
+    const links = Array.from(document.querySelectorAll('.langsel [data-lang]'));
+    const languages = links.map(link => link.dataset.lang);
+    const urlLanguage = new URL(location.href).searchParams.get('lang');
+    const originalTitle = document.title;
+    const texts = [];
+    const attributes = [];
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const parts = new Map();
+    const key = value => value.trim().replace(/\s+/g, ' ');
+
+    // Keep the original text nodes, emphasis, links and video state when switching.
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const parent = node.parentElement;
+      const value = node.nodeValue;
+      if (!value.trim() || parent.closest('script,style,.langsel')) continue;
+      const heading = parent.closest('[data-pl-parts]');
+      let polish;
+      if (heading) {
+        if (!parts.has(heading)) parts.set(heading, heading.dataset.plParts.split('|'));
+        polish = parts.get(heading).shift();
+      }
+      texts.push({node, value, polish, translationKey: parent.dataset.i18nKey || value});
     }
-    function snap(n){return Math.round(n*2)/2;}
-    function addDot(x,y){
-      var dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
-      dot.setAttribute('cx',String(snap(x)));
-      dot.setAttribute('cy',String(snap(y)));
-      dot.setAttribute('r','3.5');
-      paths.appendChild(dot);
-    }
-    function horiz(x1,x2,y){
-      var ys=snap(y);
-      var xa=snap(x1),xb=snap(x2);
-      if(Math.abs(xb-xa)<0.5) return;
-      addPath('M'+xa+' '+ys+' H'+xb);
-      addDot(xa,ys);
-      addDot(xb,ys);
-    }
-    function vert(x,y1,y2){
-      var xs=snap(x);
-      var ya=snap(y1),yb=snap(y2);
-      if(Math.abs(yb-ya)<0.5) return;
-      addPath('M'+xs+' '+ya+' V'+yb);
-      addDot(xs,ya);
-      addDot(xs,yb);
-    }
-    function addPath(d){
-      var p=document.createElementNS('http://www.w3.org/2000/svg','path');
-      p.setAttribute('d',d);
-      paths.appendChild(p);
-    }
-    function draw(){
-      if(!svg||!paths) return;
-      var box=root.getBoundingClientRect();
-      var w=root.offsetWidth,h=root.offsetHeight;
-      svg.setAttribute('viewBox','0 0 '+w+' '+h);
-      svg.setAttribute('width',String(w));
-      svg.setAttribute('height',String(h));
-      paths.innerHTML='';
-      var control=root.querySelector('[data-config-node="control"]');
-      if(!control) return;
-      var reels=[].slice.call(root.querySelectorAll('[data-config-node^="reel-"]'));
-      var heads=[].slice.call(root.querySelectorAll('[data-config-node^="head-"]'));
-      if(!reels.length) return;
-      var c=imgBox(control,box);
-      var cX=snap(c.right+7);
-      var reelsData=reels.map(function(reel){
-        var b=imgBox(reel,box);
-        return {left:snap(b.left),right:snap(b.right),y:snap(b.midY)};
+
+    const names = ['placeholder', 'aria-label', 'title', 'alt', 'data-form-message',
+      'data-play-label', 'data-pause-label', 'data-complete-label'];
+    for (const name of names) {
+      document.querySelectorAll('[' + name + ']').forEach(element => {
+        attributes.push({element, name, value: element.getAttribute(name)});
       });
-      var trunk1=snap(cX+Math.max(26,(reelsData[0].left-cX)*0.34));
-      var reelYs=reelsData.map(function(d){return d.y;});
-      var bus1Min=Math.min.apply(null,reelYs);
-      var bus1Max=Math.max.apply(null,reelYs);
-      var ctrlBranchY=reelsData.length>=2?reelsData[1].y:reelsData[0].y;
-      horiz(cX,trunk1,ctrlBranchY);
-      if(bus1Max-bus1Min>0.5) vert(trunk1,bus1Min,bus1Max);
-      reelsData.forEach(function(d){horiz(trunk1,d.left,d.y);});
-      if(!heads.length) return;
-      var headsData=heads.map(function(head){
-        var b=imgBox(head,box);
-        return {left:snap(b.left),y:snap(b.midY)};
-      });
-      var trunk2=snap(reelsData[0].right+Math.max(24,(headsData[0].left-reelsData[0].right)*0.38));
-      var headYs=headsData.map(function(d){return d.y;});
-      var bus2Min=Math.min(Math.min.apply(null,reelYs),Math.min.apply(null,headYs));
-      var bus2Max=Math.max(Math.max.apply(null,reelYs),Math.max.apply(null,headYs));
-      if(bus2Max-bus2Min>0.5) vert(trunk2,bus2Min,bus2Max);
-      reelsData.forEach(function(d){horiz(d.right,trunk2,d.y);});
-      headsData.forEach(function(d){horiz(trunk2,d.left,d.y);});
     }
-    draw();
-    var t;
-    addEventListener('resize',function(){
-      clearTimeout(t);
-      t=setTimeout(draw,120);
-    });
-    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(draw);
-    root.querySelectorAll('img').forEach(function(img){
-      if(!img.complete) img.addEventListener('load',draw,{once:true});
-    });
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta) attributes.push({element: meta, name: 'content', value: meta.content});
+
+    function setLang(language) {
+      if (!languages.includes(language)) language = 'en';
+      const dictionary = DICT[language] || {};
+      const lookup = value => Object.hasOwn(dictionary, key(value)) ? dictionary[key(value)] : undefined;
+      const translate = value => lookup(value) ?? value;
+      document.documentElement.lang = language;
+      document.title = translate(originalTitle);
+      texts.forEach(({node, value, polish, translationKey}) => {
+        const translation = language === 'pl' && polish !== undefined ? polish : lookup(translationKey);
+        node.nodeValue = translation == null ? value : value.replace(value.trim(), () => translation);
+      });
+      attributes.forEach(({element, name, value}) => element.setAttribute(name, translate(value)));
+      document.querySelectorAll('[data-i18n-action]').forEach(element => {
+        const template = element.dataset.i18nAction === 'open' ? 'Open {title} in a new tab' : 'Download {title}';
+        element.setAttribute('aria-label', translate(template).replace('{title}', translate(element.dataset.documentTitle)));
+      });
+      links.forEach(link => {
+        const selected = link.dataset.lang === language;
+        link.classList.toggle('on', selected);
+        if (selected) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      });
+      document.querySelectorAll('[data-partner-login]').forEach(link => {
+        const destination = new URL(link.href);
+        destination.searchParams.set('lang', language);
+        link.href = destination.href;
+      });
+      const logout = document.querySelector('form[data-logout]');
+      if (logout) logout.action = '/__review/logout?lang=' + language;
+      document.dispatchEvent(new Event('kg:language'));
+    }
+
+    let savedLanguage;
+    try {
+      savedLanguage = document.cookie.match(/(?:^|;\s*)kg_language=([a-z]{2})(?:;|$)/)?.[1];
+    } catch { /* The URL still selects the language when cookies are disabled. */ }
+
+    function chooseLanguage(language) {
+      if (!languages.includes(language)) return;
+      setLang(language);
+      const url = new URL(location.href);
+      url.searchParams.set('lang', language);
+      history.replaceState(history.state, '', url);
+      try {
+        document.cookie = 'kg_language=' + language + '; Path=/; Max-Age=31536000; SameSite=Lax' +
+          (location.protocol === 'https:' ? '; Secure' : '');
+      } catch { /* The selection is still part of the current URL. */ }
+    }
+
+    window.setLang = chooseLanguage;
+    links.forEach(link => link.addEventListener('click', event => {
+      event.preventDefault();
+      chooseLanguage(link.dataset.lang);
+    }));
+    if (languages.includes(urlLanguage)) chooseLanguage(urlLanguage);
+    else setLang(savedLanguage);
   })();
 
-  // ---- i18n engine ----
-  var TX=[], HX=[], PH=[];
-  function snapshot(){
-    HX=[].slice.call(document.querySelectorAll('[data-i18n-html]'));
-    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n;
-    while(n=w.nextNode()){
-      var v=n.nodeValue, t=v.replace(/^\s+|\s+$/g,''); if(!t) continue;
-      var p=n.parentElement; if(!p) continue;
-      var tag=p.tagName; if(tag==='SCRIPT'||tag==='STYLE') continue;
-      if(p.closest('[data-i18n-html]')) continue;
-      TX.push({node:n,pre:(v.match(/^\s*/)||[''])[0],post:(v.match(/\s*$/)||[''])[0],orig:t});
-    }
-    PH=[].slice.call(document.querySelectorAll('[placeholder]')).map(function(el){return {el:el,orig:el.getAttribute('placeholder')};});
-  }
-  function tr(l,s){ return (l!=='en'&&DICT[l]&&DICT[l][s]!=null)?DICT[l][s]:s; }
-  function setLang(l){
-    for(var i=0;i<TX.length;i++){ TX[i].node.nodeValue=TX[i].pre+tr(l,TX[i].orig)+TX[i].post; }
-    for(var j=0;j<PH.length;j++){ PH[j].el.setAttribute('placeholder',tr(l,PH[j].orig)); }
-    for(var k=0;k<HX.length;k++){ var key=HX[k].getAttribute('data-i18n-html'), e=HTMLT[key]; if(e) HX[k].innerHTML=e[l]||e.en; }
-    document.documentElement.lang=l;
-    var sel=document.querySelectorAll('.langsel a'); for(var m=0;m<sel.length;m++){ sel[m].classList.toggle('on', sel[m].getAttribute('data-lang')===l); }
-  }
-  window.setLang=setLang;
-  snapshot();
-
-  document.querySelectorAll('.langsel a[data-lang]').forEach(function(a){
-    a.addEventListener('click', function(e){
-      e.preventDefault();
-      setLang(a.getAttribute('data-lang'));
+  // Title scale nudge: mouse enter/leave only (never click / mousedown / focus)
+  (function(){
+    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelectorAll('.title-call-block').forEach(function(block){
+      block.addEventListener('mouseenter', function(){
+        block.classList.add('is-title-call');
+      });
+      block.addEventListener('mouseleave', function(){
+        block.classList.remove('is-title-call');
+      });
     });
-  });
+  })();

@@ -81,7 +81,7 @@ const description = 'Contact KG Robotics — book a demo or get in touch.';
           <div class="form-field"><label>Company</label><input type="text" placeholder="Company" /></div>
           <div class="form-field"><label>Email</label><input type="email" placeholder="you@company.com" /></div>
           <div class="form-field"><label>Message</label><textarea rows="4" placeholder="Tell us about your application…"></textarea></div>
-          <button class="btn btn-accent" type="button" onclick="alert('Form is a placeholder — connect to your email or CRM on deployment.');">Send Message <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button class="btn btn-accent" type="button" data-form-message="Form is a placeholder — connect to your email or CRM on deployment." onclick="alert(this.dataset.formMessage)">Send Message <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </div>
       </div>
     </div>

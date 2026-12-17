@@ -1,39 +1,46 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ControlUnitPhoto from '../../components/ControlUnitPhoto.astro';
+import CameraHeading from '../../components/CameraHeading.astro';
 
-const title = 'Rapido Pro — KG Robotics';
+const title = 'RAPIDO — KG Robotics';
 const description =
-  'Rapido Pro Full HD push-camera system for sewer inspection from 40 mm to 300 mm — 60 m reel, KG41 camera with automatic up-right sensor position and portable control unit.';
+  'RAPIDO Full HD push-camera system for sewer inspection from 40 mm to 300 mm — 60 m reel, KG41 camera with automatic up-right sensor position and portable control unit.';
 
 const systemGallery = [
-  { src: '/images/rapido-pro.png', alt: 'Rapido Pro — complete push-camera system, front three-quarter view' },
-  { src: '/images/rapido-pro-system-01.png', alt: 'Rapido Pro — reel cart, control unit and camera head' },
-  { src: '/images/rapido-pro-system-02.png', alt: 'Rapido Pro — side view with battery pack, keyboard and camera head' },
-  { src: '/images/hero-overlay-rapido.png', alt: 'Rapido Pro — wheeled reel with monitor open and push rod' },
-  { src: '/images/rapido-pro-system-04.png', alt: 'Rapido Pro — rear view with the monitor closed and camera head extended' },
-  { src: '/images/rapido-pro-system-03.png', alt: 'Rapido Pro — 10.1 inch touchscreen and keyboard' },
+  { src: '/images/rapido-system-full.jpg', alt: 'RAPIDO — full system with reel, camera head and blank control monitor' },
+  { src: '/images/rapido-system-02.png', alt: 'RAPIDO — side view with battery pack, keyboard and camera head' },
+  { src: '/images/hero-overlay-rapido.png', alt: 'RAPIDO — wheeled reel with monitor open and push rod' },
+  { src: '/images/rapido-system-04.png', alt: 'RAPIDO — rear view with the monitor closed and camera head extended' },
+  { src: '/images/rapido-system-03.png', alt: 'RAPIDO — 10.1 inch touchscreen and keyboard', photo: ControlUnitPhoto },
+  { src: '/images/rapido-reel-carro.jpg', alt: 'Rapido 30 wheeled reel cart with red push rod' },
+  { src: '/images/rapido-push-cable-reel.jpg', alt: 'Rapido 60 wheeled reel cart with red push rod' },
+  { src: '/images/rapido-push-cable-frame.jpg', alt: 'Rapido 90 wheeled reel cart with red push rod' },
+  { src: '/images/rapido-reel-30-studio.jpg', alt: 'Rapido 30 reel cart — studio angle' },
+  { src: '/images/rapido-reel-60-studio.jpg', alt: 'Rapido 60 reel cart — studio angle' },
+  { src: '/images/rapido-reel-90-studio.jpg', alt: 'Rapido 90 reel cart — studio angle' },
 ];
 
 const infographics = [
-  { src: '/images/rapido-pro-system-01.png', alt: 'Rapido Pro — push camera reel, control unit and camera head' },
-  { src: '/images/rapido-pro-system-02.png', alt: 'Rapido Pro — complete mobile push inspection system' },
-  { src: '/images/rapido-pro-system-03.png', alt: 'Rapido Pro — control case, screen and keyboard' },
-  { src: '/images/rapido-pro-system-04.png', alt: 'Rapido Pro — wheeled reel cart with the monitor closed' },
+  { src: '/images/rapido-system-full.jpg', alt: 'RAPIDO — full system with reel, camera head and blank control monitor' },
+  { src: '/images/rapido-system-02.png', alt: 'RAPIDO — complete mobile push inspection system' },
+  { src: '/images/rapido-system-03.png', alt: 'RAPIDO — control case, screen and keyboard', photo: ControlUnitPhoto },
+  { src: '/images/rapido-system-04.png', alt: 'RAPIDO — wheeled reel cart with the monitor closed' },
 ];
 
-const kg60Head = [
-  { src: '/images/kg60/01c.jpg', alt: 'KG60 camera head with spring neck, LED window and locating probe' },
-  { src: '/images/kg60/01b.jpg', alt: 'KG60 camera head, close view of the LED ring around the lens' },
-  { src: '/images/kg60/01a.jpg', alt: 'KG60 camera head, three-quarter view with the lens lit' },
-  { src: '/images/kg60/02.jpg', alt: 'Rear of the KG60 camera head, showing the connector and spring neck' },
+const kgp77Head = [
+  { src: '/images/kgp77/01c.jpg', alt: 'KGP77 camera head with spring neck, LED window and locating probe' },
+  { src: '/images/kgp77/01b.jpg', alt: 'KGP77 camera head, close view of the LED ring around the lens' },
+  { src: '/images/kgp77/01a.jpg', alt: 'KGP77 camera head, three-quarter view with the lens lit' },
+  { src: '/images/kgp77/02.jpg', alt: 'Rear of the KGP77 camera head, showing the connector and spring neck' },
 ];
 
-const kg60Skids = [
-  { src: '/images/kg60/skid-01c.jpg', alt: 'KG60 camera head fitted with a centering skid' },
-  { src: '/images/kg60/skid-01b.jpg', alt: 'KG60 with centering skid, side view of the head' },
-  { src: '/images/kg60/skid-01a.jpg', alt: 'KG60 with centering skid, three-quarter view' },
-  { src: '/images/kg60/skid-03.jpg', alt: 'KG60 with centering skid, viewed from the probe side' },
-  { src: '/images/kg60/skid-02.jpg', alt: 'Rear of the KG60 with centering skid and connector' },
+const kgp77Skids = [
+  { src: '/images/kgp77/skid-01c.jpg', alt: 'KGP77 camera head fitted with a centering skid' },
+  { src: '/images/kgp77/skid-01b.jpg', alt: 'KGP77 with centering skid, side view of the head' },
+  { src: '/images/kgp77/skid-01a.jpg', alt: 'KGP77 with centering skid, three-quarter view' },
+  { src: '/images/kgp77/skid-03.jpg', alt: 'KGP77 with centering skid, viewed from the probe side' },
+  { src: '/images/kgp77/skid-02.jpg', alt: 'Rear of the KGP77 with centering skid and connector' },
 ];
 
 const fieldPhotos = [
@@ -41,7 +48,7 @@ const fieldPhotos = [
   { src: '/images/rapido/06-camera-head.jpg', alt: 'KG41 camera head resting on the red push-rod reel', portrait: false },
   { src: '/images/rapido/09-feeding.jpg', alt: 'Operator holding the camera head at the manhole, reel cart behind', portrait: false },
   { src: '/images/rapido/10-operator.jpg', alt: 'Operator feeding the red push rod from the reel into the manhole', portrait: false },
-  { src: '/images/rapido/11-watching.jpg', alt: 'Operator watching the inspection on the Rapido Pro screen', portrait: false },
+  { src: '/images/rapido/11-watching.jpg', alt: 'Operator watching the inspection on the RAPIDO screen', portrait: false },
   { src: '/images/rapido/12-skid.jpg', alt: 'Operator fitting a centering skid on the camera head', portrait: false },
 ];
 ---
@@ -50,31 +57,32 @@ const fieldPhotos = [
   <section class="block">
     <div class="wrap">
       <div class="crumbs">
-        <a href="/">Home</a><span class="sep">/</span><span>Rapido Pro</span>
+        <a href="/">Home</a><span class="sep">/</span><span>RAPIDO</span>
       </div>
       <div class="pd-grid">
         <div class="pd-img pd-img--carousel">
           <div class="pd-carousel" data-interval="2600">
             {
-              systemGallery.map((item, index) => (
-                <img
+              systemGallery.map((item, index) => {
+                const Slide = item.photo ?? 'img';
+                return <Slide
                   class:list={['pd-carousel-slide', { active: index === 0 }]}
                   src={item.src}
                   alt={item.alt}
                   width="1024"
                   height="1024"
                   loading={index === 0 ? 'eager' : 'lazy'}
-                />
-              ))
+                />;
+              })
             }
           </div>
         </div>
         <div class="pd-info">
           <span class="eyebrow muted">Push camera system</span>
-          <h1>Rapido Pro</h1>
+          <h1>RAPIDO</h1>
           <div class="ptag">Push camera system · Full HD</div>
           <p class="desc">
-            Rapido Pro Full HD is a push-mode video inspection system for pipelines from approximately <strong>40 mm to 300 mm</strong> — laterals, house
+            RAPIDO Full HD is a push-mode video inspection system for pipelines from approximately <strong>40 mm to 300 mm</strong> — laterals, house
             connections and small mains. A portable control unit, 60&nbsp;m reel and KG41 camera head with automatic up-right sensor position deliver 1080p imaging,
             on-screen documentation and straightforward field handling from a compact, wheeled platform.
           </p>
@@ -95,7 +103,7 @@ const fieldPhotos = [
               <span class="k">Control unit</span><span class="v">10.1″ 1080p touchscreen, keyboard shortcuts, USB or internal storage</span>
             </div>
             <div class="row">
-              <span class="k">Power</span><span class="v">Milwaukee battery pack or mains adapter</span>
+              <span class="k">Power</span><span class="v">Battery pack or mains adapter</span>
             </div>
             <div class="row">
               <span class="k">Pipe bends</span><span class="v">From DN75 at 90° (with centering skids)</span>
@@ -117,7 +125,7 @@ const fieldPhotos = [
         <div class="pc-wheels-head">
           <span class="eyebrow muted">System</span>
           <h2>Push inspection, one platform</h2>
-          <p class="pc-wheels-lead">Rapido Pro Full HD</p>
+          <p class="pc-wheels-lead">RAPIDO Full HD</p>
           <p>
             The reel cart, control console and camera head are designed to work as a single field system: feed the red push rod, track distance on the counter,
             capture video and stills with date, time and project overlays, and export from USB or internal memory. Centreing skids for DN75 and DN150 keep the
@@ -126,9 +134,9 @@ const fieldPhotos = [
         </div>
         <div class="pc-wheels-gallery pc-wheels-gallery--4">
           {
-            infographics.map((item) => (
+            infographics.map(({ photo: Photo = 'img', ...item }) => (
               <figure>
-                <img src={item.src} alt={item.alt} loading="lazy" width="1024" height="1024" />
+                <Photo src={item.src} alt={item.alt} loading="lazy" width="1024" height="1024" />
               </figure>
             ))
           }
@@ -154,8 +162,7 @@ const fieldPhotos = [
           <img src="/images/rapido-kg41-camera.jpg" alt="KG41 camera head with a focused LED ring around the lens" width="1024" height="1024" />
         </figure>
         <div class="camera-feature-copy">
-          <span class="eyebrow muted">Camera head</span>
-          <h2>KG41 Full HD</h2>
+          <CameraHeading eyebrow="Camera head" title="KG41 Full HD" />
           <p>The picture comes from the KG41, a stainless head on the end of the rod. It records 1080p. Automatic up-right sensor position keeps the image upright as the head rolls through the pipe. A 105° horizontal view and a focused 4-LED ring light the wall ahead, from 40 mm laterals to 300 mm mains.</p>
           <div class="pd-specs">
             <div class="row"><span class="k">Image</span><span class="v">1080p Full HD</span></div>
@@ -185,13 +192,13 @@ const fieldPhotos = [
     </div>
   </section>
 
-  <section class="block home-stack" id="kg60">
+  <section class="block home-stack" id="kgp77">
     <div class="wrap camera-stack">
       <div class="camera-feature">
         <figure class="camera-feature-visual">
           <div class="pd-carousel" data-interval="4000">
             {
-              kg60Head.map((item, index) => (
+              kgp77Head.map((item, index) => (
                 <img
                   class:list={['pd-carousel-slide', { active: index === 0 }]}
                   src={item.src}
@@ -205,9 +212,8 @@ const fieldPhotos = [
           </div>
         </figure>
         <div class="camera-feature-copy">
-          <span class="eyebrow muted">Pan Tilt head</span>
-          <h2>KG60</h2>
-          <p>The KG60 is a pan and tilt head on the end of the rod. Pan and rotation sit in the head, so the operator looks around the wall, into a joint and into a connecting lateral, not only straight along the pipe. In the axial view the picture stays upright. It records 1080p. A focused 4-LED ring lights the wall, from 40 mm laterals to 300 mm mains.</p>
+          <CameraHeading eyebrow="Pan Tilt head" title="KGP77 Full HD" />
+          <p>The KGP77 is a pan and tilt head on the end of the rod. Pan and rotation sit in the head, so the operator looks around the wall, into a joint and into a connecting lateral, not only straight along the pipe. In the axial view the picture stays upright. It records 1080p. A focused 4-LED ring lights the wall, from 40 mm laterals to 300 mm mains.</p>
           <div class="pd-specs">
             <div class="row"><span class="k">Head</span><span class="v">Pan and tilt</span></div>
             <div class="row"><span class="k">Image</span><span class="v">1080p Full HD</span></div>
@@ -222,7 +228,7 @@ const fieldPhotos = [
         <div class="camera-feature-copy">
           <span class="eyebrow muted">Laterals</span>
           <h2>Into the connection</h2>
-          <p>A sprung neck sits between the pan tilt head and the rod. It flexes as the KG60 enters a bend, so the camera follows the pipe instead of stopping at the corner. From DN75, centering skids hold the head on axis through a 90° bend. Pan and tilt then look along the branch and back at the joint, and the survey continues into the connecting pipe.</p>
+          <p>A sprung neck sits between the pan tilt head and the rod. It flexes as the KGP77 enters a bend, so the camera follows the pipe instead of stopping at the corner. From DN75, centering skids hold the head on axis through a 90° bend. Pan and tilt then look along the branch and back at the joint, and the survey continues into the connecting pipe.</p>
           <div class="pd-specs">
             <div class="row"><span class="k">Bends</span><span class="v">90° from DN75</span></div>
             <div class="row"><span class="k">Look</span><span class="v">Along the lateral and back at the joint</span></div>
@@ -230,14 +236,14 @@ const fieldPhotos = [
           </div>
         </div>
         <figure class="camera-feature-visual">
-          <img src="/images/kg60/03.jpg" alt="Sprung neck of the KG60 camera head, built to flex through a bend" width="1024" height="1024" />
+          <img src="/images/kgp77/03.jpg" alt="Sprung neck of the KGP77 camera head, built to flex through a bend" width="1024" height="1024" />
         </figure>
       </div>
       <div class="camera-feature">
         <figure class="camera-feature-visual">
           <div class="pd-carousel" data-interval="4000">
             {
-              kg60Skids.map((item, index) => (
+              kgp77Skids.map((item, index) => (
                 <img
                   class:list={['pd-carousel-slide', { active: index === 0 }]}
                   src={item.src}

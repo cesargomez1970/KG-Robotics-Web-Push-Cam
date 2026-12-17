@@ -1,14 +1,16 @@
 ---
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
+import PortalLinks from '../components/PortalLinks.astro';
 
 interface Props {
   title: string;
   description: string;
   activeFam?: string | null;
+  partnerPortal?: boolean;
 }
 
-const { title, description, activeFam = null } = Astro.props;
+const { title, description, activeFam = null, partnerPortal = false } = Astro.props;
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -20,18 +22,16 @@ const { title, description, activeFam = null } = Astro.props;
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/images/logo.png" />
   <meta property="og:image" content="/images/logo.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Roboto:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/fonts/view-b/fonts.css">
 </head>
 <body>
 <div class="topbar"><div class="wrap wrap--topbar">
   <div class="tb-right">
     <span class="langsel">
-      <a data-lang="en" class="on" href="#">EN</a>
-      <a data-lang="pl" href="#">PL</a>
-      <a data-lang="de" href="#">DE</a>
-      <a data-lang="fr" href="#">FR</a>
+      <a data-lang="en" lang="en" class="on" href="?lang=en">EN</a>
+      <a data-lang="pl" lang="pl" href="?lang=pl">PL</a>
+      <a data-lang="de" lang="de" href="?lang=de">DE</a>
+      <a data-lang="fr" lang="fr" href="?lang=fr">FR</a>
     </span>
   </div>
 </div></div>
@@ -39,13 +39,13 @@ const { title, description, activeFam = null } = Astro.props;
   <div class="wrap nav">
     <Logo />
     <ul class="menu" id="menu">
-      <li class={activeFam === 'push' ? 'has active' : 'has'} data-fam="push"><a href="/#hero">RAPIDO CAMERA SYSTEM<span class="bar"></span></a><div class="dropdown"><a href="/#system-features">System Features</a><a href="/#characteristics">Technical Specifications</a><a href="/#configurations">System Configurations</a><a href="/#components">Components</a></div></li>
+      <li class={activeFam === 'push' ? 'has active' : 'has'} data-fam="push"><a href="/#hero">RAPIDO CAMERA SYSTEM<span class="bar"></span></a><div class="dropdown"><a href="/#system-features">System Features</a><a href="/#characteristics">Technical Specifications</a><a href="/#components">Components</a></div></li>
       <li><a href="/distributors">Sales Network</a></li>
       <li class={activeFam === 'contact' ? 'active' : undefined}><a href="/contact">Contact</a></li>
-      <li class:list={['menu-partner', { active: activeFam === 'partner' }]}><a href="/partner-portal">Partner Login</a></li>
+      <li class="menu-partner"><PortalLinks active={partnerPortal} /></li>
       <li class={activeFam === 'about' ? 'has active' : 'has'} data-fam="about"><a href="/about">About Us<span class="bar"></span></a><div class="dropdown"><a href="/who-we-are">Who we are</a><a href="/history">History</a></div></li>
     </ul>
-    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <button class="burger" id="burger" aria-label="Menu" aria-controls="menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
 <main id="app">
@@ -55,18 +55,18 @@ const { title, description, activeFam = null } = Astro.props;
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <Logo variant="light" />
-        <p class="fdesc">Rapido Pro Full HD push-camera systems for sewer inspection. Engineered and manufactured in Poland.</p>
+        <Logo />
+        <p class="fdesc">RAPIDO Full HD push-camera systems for sewer inspection. Engineered and manufactured in Poland.</p>
       </div>
       <div><h4>Product</h4><ul>
-        <li><a href="/#system">Rapido Pro</a></li>
+        <li><a href="/#system">RAPIDO</a></li>
       </ul></div>
       <div><h4>Company</h4><ul>
         <li><a href="/about">About Us</a></li>
         <li><a href="/ip">Intellectual Property</a></li>
         <li><a href="/distributors">Sales Network</a></li>
         <li><a href="/contact">Contact</a></li>
-        <li><a href="/partner-portal">Partner Login</a></li>
+        <li><PortalLinks footer active={partnerPortal} /></li>
       </ul></div>
       <div><h4>Contact</h4><ul>
         <li><a href="tel:+48665004022">+48 665 004 022</a></li>
@@ -80,6 +80,7 @@ const { title, description, activeFam = null } = Astro.props;
   </div>
 </footer>
 <script is:inline src="/js/i18n.js"></script>
+{partnerPortal && <script is:inline src="/js/partners/i18n.js"></script>}
 <script is:inline src="/js/site.js"></script>
 </body>
 </html>

@@ -1,0 +1,58 @@
+---
+import KgLogo from '../../public/logo_v6_regular.svg';
+
+interface Props {
+  src: string;
+  alt: string;
+  class?: string;
+  loading?: 'eager' | 'lazy';
+}
+
+const { src, alt, class: className, loading = 'lazy' } = Astro.props;
+const onReel = src === '/images/rapido-system-03.png';
+const size = onReel ? 1024 : 1254;
+// Align the white imprint with the keyboard in each camera angle.
+const imprint = onReel
+  ? 'matrix(.217 -.084 .153 .193 582 518)'
+  : 'matrix(.425 -.106 .193 .304 518 831)';
+---
+
+<span class:list={['control-unit-photo', className]}>
+  <img class="is-infographic" src={src} alt={alt} loading={loading} width={size} height={size} />
+  <svg class="imprint" viewBox={`0 0 ${size} ${size}`} aria-hidden="true" focusable="false">
+    <g transform={imprint}>
+      <KgLogo width="567" height="112" overflow="visible" />
+    </g>
+  </svg>
+</span>
+
+<style>
+  .control-unit-photo:not(.pd-carousel-slide) {
+    position: relative;
+    display: block;
+    width: 100%;
+  }
+  .control-unit-photo.pd-carousel-slide > img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .imprint {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: .94;
+  }
+  .imprint :global(rect) {
+    fill: none;
+    stroke: white;
+    stroke-width: 7;
+  }
+  .imprint :global(path[fill]:not([fill="none"])) {
+    fill: white;
+    stroke: white;
+    stroke-width: 32;
+  }
+</style>

@@ -1,5 +1,9 @@
 # build output
 dist/
+dist-private/
+private/
+release*/
+tmp/
 
 # generated types
 .astro/

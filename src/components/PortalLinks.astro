@@ -1,0 +1,63 @@
+---
+interface Props {
+  footer?: boolean;
+  active?: boolean;
+}
+const { footer = false, active = false } = Astro.props;
+---
+
+<div class={footer ? 'portal-links' : 'portal-buttons'}>
+  <a href="/partner-portal/" data-partner-login data-i18n-key="Partner option" aria-current={active ? 'page' : undefined}>Partner</a>
+  <button type="button" class="pricing" disabled>
+    <span>Pricing</span>
+    <small>Coming soon</small>
+  </button>
+</div>
+
+<style>
+  .portal-buttons, .pricing { display: flex; gap: 8px; }
+  .pricing {
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    opacity: 1;
+    -webkit-text-fill-color: currentColor;
+  }
+  .pricing small {
+    font: 500 12px/1.2 var(--body);
+    text-transform: none;
+    letter-spacing: normal;
+  }
+  .portal-buttons > * {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font: 700 16px/1.26 var(--display);
+    text-transform: uppercase;
+    letter-spacing: .018em;
+    padding: 9px 14px;
+    border: 2px solid var(--ink-2);
+    color: var(--ink);
+    background: white;
+  }
+  .portal-buttons a:is(:hover, :focus-visible, [aria-current]) { border-color: var(--accent); }
+  .portal-buttons .pricing {
+    border: 1px solid #adb2ba;
+    background: transparent;
+    color: #525760;
+  }
+  .portal-links { display: grid; justify-items: start; gap: 11px; font-size: 14px; }
+  .portal-links .pricing { flex-wrap: wrap; justify-content: flex-start; gap: 3px 8px; }
+  @media (min-width: 1025px) and (max-width: 1180px) {
+    .portal-buttons > * { font-size: 14px; padding-inline: 9px; }
+  }
+  @media (max-width: 1024px) {
+    .portal-buttons { flex-direction: column; }
+    .portal-buttons > * { min-height: 46px; font-size: 18px; padding-inline: 8px; }
+    .portal-buttons a { border-color: #687180; background: var(--ink-2); color: white; }
+    .portal-buttons .pricing { border-color: #444854; color: #b7bbc3; }
+  }
+</style>
